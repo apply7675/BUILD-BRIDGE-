@@ -325,7 +325,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
             }
           }
         } catch {
-          // Ignore on static hosts like Firebase Hosting where /api/public-config does not exist
+          // Ignore on pure static hosts where /api/public-config does not exist (handled by Cloudflare Pages Functions & server.ts)
         }
       }
 
