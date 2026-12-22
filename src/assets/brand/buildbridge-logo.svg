@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 56" fill="none" role="img" aria-label="BuildBridge Logo">
+  <!-- Architectural Span & Twin Columns Mark with generous padding -->
+  <rect x="4" y="4" width="48" height="48" rx="11" fill="#1C1B18" />
+  <path d="M14 42V23C14 16.373 19.373 11 26 11H30C36.627 11 42 16.373 42 23V42" stroke="#F7F5F0" stroke-width="2.6" stroke-linecap="round" />
+  <path d="M21 42V25.5C21 21.91 23.91 19 27.5 19H28.5C32.09 19 35 21.91 35 25.5V42" stroke="#8A5A36" stroke-width="2.4" stroke-linecap="round" />
+  <line x1="11" y1="42" x2="45" y2="42" stroke="#1F4D3A" stroke-width="3" stroke-linecap="round" />
+  <!-- Wordmark -->
+  <text x="64" y="34" fill="#1C1B18" font-family="Plus Jakarta Sans, DM Sans, sans-serif" font-size="22" font-weight="700" letter-spacing="-0.03em">BuildBridge</text>
+</svg>

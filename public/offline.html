@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Offline — BuildBridge</title>
+    <style>
+      body {
+        margin: 0;
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        background: #F7F5F0;
+        color: #1C1B18;
+        display: flex;
+        min-height: 100vh;
+        align-items: center;
+        justify-content: center;
+        padding: 24px;
+      }
+      .card {
+        max-width: 440px;
+        background: #FFFFFF;
+        border: 1px solid #E4E0D8;
+        border-radius: 16px;
+        padding: 28px;
+      }
+      h1 {
+        font-size: 20px;
+        margin: 0 0 8px 0;
+      }
+      p {
+        font-size: 14px;
+        line-height: 1.5;
+        color: #5F5D57;
+        margin: 0 0 16px 0;
+      }
+      button {
+        background: #1F4D3A;
+        color: #F7F5F0;
+        border: none;
+        border-radius: 8px;
+        padding: 10px 16px;
+        font-size: 13px;
+        font-weight: 600;
+        cursor: pointer;
+      }
+    </style>
+  </head>
+  <body>
+    <main class="card">
+      <h1>You appear to be offline</h1>
+      <p>
+        BuildBridge cannot load new pages or live enquiries without an internet connection. Reconnect and try again to view updated listings or submit forms.
+      </p>
+      <button type="button" onclick="window.location.reload()">Try again</button>
+    </main>
+  </body>
+</html>

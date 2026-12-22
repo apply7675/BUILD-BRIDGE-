@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 96" fill="none">
+  <!-- Architectural skyline towers -->
+  <path d="M18 60V38L28 33V52" stroke="#0B3D2E" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M31 53V22L43 16V46" fill="#0B3D2E"/>
+  <path d="M43 16L51 20V44" fill="#C99A35"/>
+  <path d="M54 43V11L66 6V39" fill="#0B3D2E"/>
+  <path d="M66 6L76 11V44" fill="#C99A35"/>
+  <path d="M79 44V24L89 29V50" fill="#0B3D2E"/>
+  <path d="M92 52V35L100 39V57" fill="#C99A35"/>
+  <!-- Pitched roofline & 2x2 warm gold window -->
+  <path d="M29 63L60 40L91 63" stroke="#0B3D2E" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="55" y="50" width="4" height="4" rx="0.6" fill="#C99A35"/>
+  <rect x="61" y="50" width="4" height="4" rx="0.6" fill="#C99A35"/>
+  <rect x="55" y="56" width="4" height="4" rx="0.6" fill="#C99A35"/>
+  <rect x="61" y="56" width="4" height="4" rx="0.6" fill="#C99A35"/>
+  <!-- Sweeping bridge arch deck -->
+  <path d="M8 77C34 61 86 61 112 77" stroke="#C99A35" stroke-width="5" stroke-linecap="round"/>
+  <path d="M18 82C40 69 80 69 102 82" stroke="#0B3D2E" stroke-width="5.5" stroke-linecap="round"/>
+  <!-- Bridge vertical piers -->
+  <line x1="38" y1="74" x2="38" y2="85" stroke="#0B3D2E" stroke-width="3.6" stroke-linecap="round"/>
+  <line x1="52" y1="71" x2="52" y2="85" stroke="#0B3D2E" stroke-width="3.6" stroke-linecap="round"/>
+  <line x1="68" y1="71" x2="68" y2="85" stroke="#0B3D2E" stroke-width="3.6" stroke-linecap="round"/>
+  <line x1="82" y1="74" x2="82" y2="85" stroke="#0B3D2E" stroke-width="3.6" stroke-linecap="round"/>
+</svg>

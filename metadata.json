@@ -1,0 +1,6 @@
+{
+  "name": "BuildBridge — Construction & Architecture Marketplace",
+  "description": "Connect with architects, contractors, and builders across India. Browse construction portfolios, plan color palettes, and draft project briefs.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
