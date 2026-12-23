@@ -2,7 +2,7 @@ import React from 'react';
 import { createRoot } from 'react-dom/client';
 import { jsPDF } from 'jspdf';
 import { toCanvas } from 'html-to-image';
-import html2canvas from 'html2canvas';
+import html2canvas from 'html2canvas-pro';
 import { QuotationPreviewSheet } from '../components/quotation/QuotationPreviewSheet';
 import { getTemplateById } from '../data/quotationTemplates';
 import type { QuotationDocument } from '../types/quotation';
@@ -166,7 +166,7 @@ async function captureArticleCanvas(
     console.warn('[BuildBridge PDF] html-to-image fallback triggered:', primaryErr);
   }
 
-  // Fallback to html2canvas if SVG foreignObject is blocked on the current browser
+  // Fallback to html2canvas-pro (supports oklab/oklch colors) if SVG foreignObject is blocked on the current browser
   const canvas = await html2canvas(articleEl, {
     scale: 2,
     useCORS: true,
