@@ -1287,8 +1287,8 @@ export const PROFESSIONAL_LISTINGS: ProfessionalListing[] = [
   {
     id: 'pro-owner-lead',
     name: {
-      hi: 'BuildBridge मुख्य परामर्श एवं कॉन्ट्रैक्टिंग डेस्क',
-      en: 'BuildBridge Lead Contracting & Advisory Desk',
+      hi: 'M N CONSTRUCTION AND PAINT WORKS मुख्य परामर्श एवं कॉन्ट्रैक्टिंग डेस्क',
+      en: 'M N CONSTRUCTION AND PAINT WORKS Lead Contracting & Advisory Desk',
     },
     role: 'contractor',
     city: { hi: 'अखिल भारतीय / प्रमुख शहर', en: 'Pan-India / Major Cities' },

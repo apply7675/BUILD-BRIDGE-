@@ -450,7 +450,7 @@ export const RoomPreview3DTool: React.FC = () => {
     if (!ctx) return;
     ctx.renderer.render(ctx.scene, ctx.camera);
     ctx.renderer.domElement.toBlob((blob) => {
-      if (blob) downloadBlob(blob, 'buildbridge-3d-room-preview.png');
+      if (blob) downloadBlob(blob, 'mn-construction-3d-room-preview.png');
     }, 'image/png');
   };
 

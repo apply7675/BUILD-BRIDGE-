@@ -63,7 +63,7 @@ export const CostEstimatePdfSheet: React.FC<CostEstimatePdfSheetProps> = ({
         <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
           <img
             src="/brand/logo.svg"
-            alt="BuildBridge"
+            alt="M N CONSTRUCTION AND PAINT WORKS"
             style={{ height: '42px', width: 'auto', objectFit: 'contain' }}
           />
           <div>
@@ -71,7 +71,7 @@ export const CostEstimatePdfSheet: React.FC<CostEstimatePdfSheetProps> = ({
               {isHi ? 'प्रारंभिक निर्माण खर्च अनुमान' : 'Preliminary Project Cost Estimate'}
             </div>
             <div style={{ fontSize: '11px', color: '#5F5D57' }}>
-              {isHi ? 'BuildBridge • केवल शुरुआती योजना अनुमान (बाज़ार कोटेशन नहीं)' : 'BuildBridge • Illustrative planning estimate (Not a final quote)'}
+              {isHi ? 'M N CONSTRUCTION AND PAINT WORKS • केवल शुरुआती योजना अनुमान (बाज़ार कोटेशन नहीं)' : 'M N CONSTRUCTION AND PAINT WORKS • Illustrative planning estimate (Not a final quote)'}
             </div>
           </div>
         </div>

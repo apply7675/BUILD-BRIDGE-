@@ -268,7 +268,7 @@ export const FloorPlan2DMakerTool: React.FC = () => {
     const serializer = new XMLSerializer();
     const source = serializer.serializeToString(svgRef.current);
     const blob = new Blob([source], { type: 'image/svg+xml;charset=utf-8' });
-    downloadBlob(blob, 'buildbridge-concept-floorplan.svg');
+    downloadBlob(blob, 'mn-construction-concept-floorplan.svg');
   };
 
   const exportPng = () => {
@@ -288,7 +288,7 @@ export const FloorPlan2DMakerTool: React.FC = () => {
         ctx.fillRect(0, 0, canvas.width, canvas.height);
         ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
         canvas.toBlob((pngBlob) => {
-          if (pngBlob) downloadBlob(pngBlob, 'buildbridge-concept-floorplan.png');
+          if (pngBlob) downloadBlob(pngBlob, 'mn-construction-concept-floorplan.png');
         }, 'image/png');
       }
       URL.revokeObjectURL(url);
@@ -602,7 +602,7 @@ export const FloorPlan2DMakerTool: React.FC = () => {
               </button>
               <button
                 type="button"
-                onClick={() => downloadJson(elements, 'buildbridge-floorplan.json')}
+                onClick={() => downloadJson(elements, 'mn-construction-floorplan.json')}
                 className="inline-flex min-h-[38px] items-center gap-1.5 rounded-lg border border-[#D8D3C8] bg-white px-3 py-1.5 text-xs font-medium text-[#1C1B18]"
               >
                 JSON

@@ -25,11 +25,11 @@ const CONTENT_HEIGHT_MM = A4_HEIGHT_MM - MARGIN_TOP_MM - MARGIN_BOTTOM_MM;
 const RENDER_WIDTH_PX = 794; // standard A4 width at 96 DPI
 
 function buildSafeFilename(doc: QuotationDocument): string {
-  const base = (doc.quoteNumber || doc.title || 'buildbridge-quotation')
+  const base = (doc.quoteNumber || doc.title || 'mn-construction-quotation')
     .replace(/[^a-zA-Z0-9_-]+/g, '-')
     .replace(/-+/g, '-')
     .replace(/^-|-$/g, '');
-  return `${base || 'buildbridge-quotation'}.pdf`;
+  return `${base || 'mn-construction-quotation'}.pdf`;
 }
 
 async function waitForImagesAndFonts(rootEl: HTMLElement): Promise<void> {
@@ -163,7 +163,7 @@ async function captureArticleCanvas(
       return { canvas, cssWidth, cssHeight };
     }
   } catch (primaryErr) {
-    console.warn('[BuildBridge PDF] html-to-image fallback triggered:', primaryErr);
+    console.warn('[M N PDF] html-to-image fallback triggered:', primaryErr);
   }
 
   // Fallback to html2canvas-pro (supports oklab/oklch colors) if SVG foreignObject is blocked on the current browser
@@ -316,11 +316,11 @@ export async function generateQuotationPdf(
     });
 
     const totalPdfPages = renderedPages.length;
-    const safeCompanyHeader = (doc.companyName || 'BuildBridge Quotation').slice(0, 60);
+    const safeCompanyHeader = (doc.companyName || 'M N CONSTRUCTION AND PAINT WORKS Quotation').slice(0, 60);
     const safeQuoteMeta = [doc.quoteNumber, doc.issueDate].filter(Boolean).join('  |  ');
     const safeFooterLeft = [doc.companyName, doc.proprietorName, doc.companyPhone]
       .filter(Boolean)
-      .join('  |  ') || 'BuildBridge Quotation Maker';
+      .join('  |  ') || 'M N CONSTRUCTION AND PAINT WORKS Quotation Maker';
 
     renderedPages.forEach((slice, idx) => {
       if (idx > 0) pdf.addPage('a4', 'portrait');
@@ -384,7 +384,7 @@ export async function generateQuotationPdf(
 
       // Running thin header on continuation pages (page 2+)
       if (idx > 0) {
-        const asciiHeader = safeCompanyHeader.replace(/[^\x20-\x7E]/g, '').trim() || 'BuildBridge Quotation';
+        const asciiHeader = safeCompanyHeader.replace(/[^\x20-\x7E]/g, '').trim() || 'M N CONSTRUCTION AND PAINT WORKS Quotation';
         const asciiMeta = safeQuoteMeta.replace(/[^\x20-\x7E]/g, '').trim();
         pdf.setFontSize(7.5);
         pdf.setTextColor(...headerTextColor);
@@ -417,7 +417,7 @@ export async function generateQuotationPdf(
       pdf.setFontSize(7.5);
       pdf.setTextColor(...headerTextColor);
       pdf.text(
-        safeFooterLeft.replace(/[^\x20-\x7E]/g, '').trim() || 'BuildBridge Quotation Maker',
+        safeFooterLeft.replace(/[^\x20-\x7E]/g, '').trim() || 'M N CONSTRUCTION AND PAINT WORKS Quotation Maker',
         MARGIN_X_MM,
         A4_HEIGHT_MM - 5.5,
       );

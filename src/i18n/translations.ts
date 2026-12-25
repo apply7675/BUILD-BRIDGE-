@@ -352,7 +352,7 @@ export const TRANSLATIONS: Record<Language, Translations> = {
       menuClose: 'मेनू बंद करें',
     },
     welcome: {
-      badge: 'BuildBridge इंडिया',
+      badge: 'M N CONSTRUCTION AND PAINT WORKS इंडिया',
       title: 'आपके निर्माण और इंटीरियर प्रोजेक्ट की स्पष्ट शुरुआत',
       subtitle:
         'आर्किटेक्ट, इंजीनियर, कॉन्ट्रैक्टर, बिल्डर, पेंटर, वुडवर्क, इंटीरियर और लाइटिंग विशेषज्ञों के साथ जुड़ें — छोटे सुधार से लेकर बड़े निर्माण प्रोजेक्ट तक।',
@@ -364,13 +364,13 @@ export const TRANSLATIONS: Record<Language, Translations> = {
       installBtn: 'ऐप इंस्टॉल करें',
       guideBtn: 'इंस्टॉल गाइड',
       guideIosBtn: 'होम स्क्रीन पर जोड़ें',
-      modalTitle: 'BuildBridge को अपने फ़ोन या कंप्यूटर पर जोड़ें',
+      modalTitle: 'M N CONSTRUCTION AND PAINT WORKS को अपने फ़ोन या कंप्यूटर पर जोड़ें',
       modalDesc: 'मोबाइल, टैबलेट या लैपटॉप पर तेज़ एक्सेस के लिए इसे वेब ऐप (PWA) की तरह इंस्टॉल करें।',
       androidTitle: 'Android (Chrome या Edge ब्राउज़र)',
       androidSteps: [
         'ऊपर दाईं ओर ब्राउज़र मेनू (तीन बिंदु ⋮) पर टैप करें।',
         '"Install app" या "Add to Home screen" विकल्प चुनें।',
-        'पुष्टि करें — BuildBridge आपके होम स्क्रीन पर जुड़ जाएगा।',
+        'पुष्टि करें — M N CONSTRUCTION AND PAINT WORKS आपके होम स्क्रीन पर जुड़ जाएगा।',
       ],
       iosTitle: 'iPhone और iPad (Safari ब्राउज़र)',
       iosSteps: [
@@ -393,7 +393,7 @@ export const TRANSLATIONS: Record<Language, Translations> = {
         'आर्किटेक्चर, इंजीनियरिंग, सिविल कंस्ट्रक्शन, रेनोवेशन, प्रीमियम पेंटिंग, पॉलिशिंग, कस्टम फर्नीचर, वुडवर्क, संपूर्ण इंटीरियर और लाइटिंग डिज़ाइन के लिए एक स्पष्ट और सरल मंच।',
       budgetNoteStrong: 'लचीला बजट और पारदर्शी कार्य-दायरा:',
       budgetNoteText:
-        'BuildBridge ₹1 लाख से कम की मरम्मत/पेंटिंग से लेकर ₹5 करोड़ से ऊपर के टर्नकी प्रोजेक्ट तक पूछताछ स्वीकार करता है। अंतिम बजट, सामग्री और कार्य-दायरा चर्चा व साइट समीक्षा के बाद ही तय किया जाता है।',
+        'M N CONSTRUCTION AND PAINT WORKS ₹1 लाख से कम की मरम्मत/पेंटिंग से लेकर ₹5 करोड़ से ऊपर के टर्नकी प्रोजेक्ट तक पूछताछ स्वीकार करता है। अंतिम बजट, सामग्री और कार्य-दायरा चर्चा व साइट समीक्षा के बाद ही तय किया जाता है।',
       primaryCta: 'अपॉइंटमेंट अनुरोध करें',
       secondaryCta: 'प्रोफेशनल्स देखें',
       colorMixerCta: 'फ्री रंग मिक्सर आज़माएँ',
@@ -440,7 +440,7 @@ export const TRANSLATIONS: Record<Language, Translations> = {
     servicesPage: {
       title: 'निर्माण एवं इंटीरियर सेवाएँ',
       subtitle:
-        'BuildBridge के माध्यम से आप आवासीय, विला और व्यावसायिक परियोजनाओं के लिए निम्नलिखित सेवाओं का अपॉइंटमेंट अनुरोध कर सकते हैं।',
+        'M N CONSTRUCTION AND PAINT WORKS के माध्यम से आप आवासीय, विला और व्यावसायिक परियोजनाओं के लिए निम्नलिखित सेवाओं का अपॉइंटमेंट अनुरोध कर सकते हैं।',
       rangeTitle: 'लचीला प्रोजेक्ट बजट दायरा',
       rangeBody:
         'हम छोटे रेनोवेशन/फिनिशिंग कार्य से लेकर बड़े आवासीय व व्यावसायिक टर्नकी प्रोजेक्ट तक पूछताछ स्वीकार करते हैं। अंतिम बजट, समय-सीमा और कार्य-दायरा प्रारंभिक चर्चा, ड्राइंग और साइट समीक्षा के बाद ही पक्का किया जाता है।',
@@ -503,7 +503,7 @@ export const TRANSLATIONS: Record<Language, Translations> = {
       whatsappDirect: 'WhatsApp खोलें',
       emailDirect: 'ईमेल लिखें',
       noResults: 'इस श्रेणी में कोई प्रोफेशनल सूचीबद्ध नहीं मिला।',
-      joinTitle: 'BuildBridge पर प्रोफेशनल के रूप में जुड़ें',
+      joinTitle: 'M N CONSTRUCTION AND PAINT WORKS पर प्रोफेशनल के रूप में जुड़ें',
       joinSubtitle:
         'यदि आप आर्किटेक्ट, इंजीनियर, कॉन्ट्रैक्टर, बिल्डर, इंटीरियर डिज़ाइनर, फर्नीचर/वुडवर्क, पेंटर, पॉलिश कारीगर या लाइटिंग विशेषज्ञ हैं, तो नीचे अपना विवरण भरकर WhatsApp या ईमेल के ज़रिए जुड़ने का अनुरोध भेजें।',
       joinFields: {
@@ -663,7 +663,7 @@ export const TRANSLATIONS: Record<Language, Translations> = {
       title: 'सहायता और अक्सर पूछे जाने वाले प्रश्न (FAQ)',
       subtitle:
         'ग्राहकों, मकान मालिकों, आर्किटेक्ट्स, कॉन्ट्रैक्टर्स और बिल्डरों के लिए सरल हिंदी-अंग्रेज़ी मार्गदर्शिका।',
-      quickInstallTitle: 'BuildBridge को ऐप की तरह इंस्टॉल करें',
+      quickInstallTitle: 'M N CONSTRUCTION AND PAINT WORKS को ऐप की तरह इंस्टॉल करें',
       quickInstallDesc:
         'आप बिना किसी ऐप स्टोर के सीधे Chrome, Edge या Safari से इसे अपने होम स्क्रीन या डेस्कटॉप पर जोड़ सकते हैं।',
       deviceStepsTitle: 'डिवाइस के अनुसार इंस्टॉल करने के तरीके',
@@ -678,8 +678,8 @@ export const TRANSLATIONS: Record<Language, Translations> = {
           a: 'लॉग-इन होने और Supabase सेटअप चालू होने पर फ़ाइलें निजी (private) बकेट में सुरक्षित होती हैं; बिना लॉग-इन के केवल स्थानीय ब्राउज़र प्रीव्यू बनता है और आप उन्हें WhatsApp या ईमेल में मैन्युअल संलग्न कर सकते हैं।',
         },
         {
-          q: '3. BuildBridge किस बजट सीमा के प्रोजेक्ट स्वीकार करता है?',
-          a: 'BuildBridge ₹1 लाख से कम के मरम्मत/पेंटिंग/वुडवर्क कार्य से लेकर ₹5 करोड़ से ऊपर के निर्माण व इंटीरियर प्रोजेक्ट की पूछताछ स्वीकार करता है। अंतिम लागत और कार्य-दायरा चर्चा व साइट समीक्षा के बाद तय होता है।',
+          q: '3. M N CONSTRUCTION AND PAINT WORKS किस बजट सीमा के प्रोजेक्ट स्वीकार करता है?',
+          a: 'M N CONSTRUCTION AND PAINT WORKS ₹1 लाख से कम के मरम्मत/पेंटिंग/वुडवर्क कार्य से लेकर ₹5 करोड़ से ऊपर के निर्माण व इंटीरियर प्रोजेक्ट की पूछताछ स्वीकार करता है। अंतिम लागत और कार्य-दायरा चर्चा व साइट समीक्षा के बाद तय होता है।',
         },
         {
           q: '4. प्रोफेशनल्स से संपर्क या जुड़ना कैसे काम करता है?',
@@ -732,35 +732,39 @@ export const TRANSLATIONS: Record<Language, Translations> = {
     },
     legal: {
       privacyTitle: 'गोपनीयता नीति (Privacy Policy)',
-      privacyUpdated: 'संस्करण: निःशुल्क लिंक-आधारित वेबसाइट',
+      privacyUpdated: 'अद्यतन: सत्यापित स्थानीय कॉन्ट्रैक्टिंग और सुरक्षित पूछताछ नीति',
       privacySections: [
         {
-          title: '1. डेटा संग्रहण और लिंक-आधारित संचालन',
-          body: 'BuildBridge का यह संस्करण बिना किसी पेड डेटाबेस, ट्रैकिंग API या स्वचालित मैसेजिंग सर्वर के चलता है। अपॉइंटमेंट, संपर्क या प्रोफेशनल जॉइनिंग फ़ॉर्म में भरा गया विवरण केवल आपके ब्राउज़र में एक WhatsApp (`wa.me`) या `mailto:` लिंक बनाने के लिए उपयोग होता है।',
+          title: '1. ग्राहक सहमति और फ़ोन नंबर की गोपनीयता',
+          body: 'पूछताछ फ़ॉर्म में भरा गया आपका नाम, फ़ोन नंबर और काम का विवरण केवल आपकी स्पष्ट सहमति के बाद लिया जाता है। आपके फ़ोन नंबर वेबसाइट पर कभी भी सार्वजनिक रूप से नहीं दिखाए जाते — इन्हें केवल अधिकृत मालिक/एडमिन (Supabase Auth + RLS सुरक्षा के तहत) आपके काम और कोटेशन के लिए देख सकते हैं।',
         },
         {
-          title: '2. फ़ोटो प्रीव्यू और स्थानीय स्टोरेज',
-          body: 'अपॉइंटमेंट फ़ॉर्म में चुनी गई फ़ोटो केवल आपके डिवाइस के ब्राउज़र में अस्थायी प्रीव्यू के रूप में दिखती हैं और कहीं अपलोड नहीं होतीं। केवल आपकी भाषा पसंद (हिंदी/अंग्रेज़ी), स्वागत एनीमेशन स्थिति और रंग मिक्सर के पैलेट आपके ब्राउज़र की localStorage में सेव होते हैं।',
+          title: '2. सुरक्षित स्टोरेज और केवल मालिक के लिए CSV एक्सपोर्ट',
+          body: 'Supabase कॉन्फ़िगर होने पर ग्राहक पूछताछ निजी डेटाबेस में सुरक्षित रहती है। केवल अधिकृत मालिक ही सुरक्षित एडमिन मोड से CSV बैकअप डाउनलोड कर सकते हैं। यदि Supabase उपलब्ध न हो, तो विवरण केवल आपके ब्राउज़र से WhatsApp या ईमेल लिंक बनाने के लिए उपयोग होता है।',
         },
         {
-          title: '3. बाहरी ऐप्स (WhatsApp, ईमेल, Instagram, Google Maps)',
-          body: 'जब आप स्वयं WhatsApp, ईमेल, Instagram या Google Maps लिंक पर क्लिक करते हैं, तो संबंधित ऐप या वेबसाइट खुलती है और उस सेवा की गोपनीयता शर्तें लागू होती हैं।',
+          title: '3. काम की फ़ोटो और निजी फ़ाइलें',
+          body: 'साइन-इन उपयोगकर्ता या मालिक द्वारा जोड़ी गई काम की फ़ोटो निजी स्टोरेज बकेट (private-enquiries) में रखी जाती हैं और केवल सीमित समय के सुरक्षित लिंक (signed URL) से दिखती हैं। बिना साइन-इन चुनी गई फ़ोटो केवल आपके डिवाइस में प्रीव्यू के रूप में रहती हैं।',
+        },
+        {
+          title: '4. बाहरी ऐप्स (WhatsApp, ईमेल, Instagram, Maps)',
+          body: 'जब आप WhatsApp, फ़ोन कॉल (`tel:`), ईमेल, Instagram या Google Maps लिंक खोलते हैं, तो संबंधित सेवा की गोपनीयता नीति लागू होती है।',
         },
       ],
       termsTitle: 'सेवा की शर्तें (Terms of Use)',
-      termsUpdated: 'स्पष्ट व पारदर्शी शर्तें',
+      termsUpdated: 'स्पष्ट, ईमानदार व पारदर्शी शर्तें',
       termsSections: [
         {
-          title: '1. अपॉइंटमेंट और बजट दायरा',
-          body: 'वेबसाइट के माध्यम से भरा गया अनुरोध केवल एक प्रारंभिक अपॉइंटमेंट या प्रोजेक्ट पूछताछ है — यह कोई पक्का अनुबंध या स्वतः स्वीकृत बुकिंग नहीं है। अंतिम बजट, समय-सीमा और कार्य-दायरा आपसी चर्चा, ड्राइंग और साइट समीक्षा के बाद तय होता है।',
+          title: '1. सेवा दायरा व तकनीकी अस्वीकरण',
+          body: 'M N CONSTRUCTION AND PAINT WORKS केवल सत्यापित स्थानीय कॉन्ट्रैक्टिंग सेवाएँ प्रदान करता है — जैसे पेंटिंग और फिनिशिंग, ड्यूको/PU पॉलिश, फर्नीचर और कारपेंटरी, इंटीरियर फर्निशिंग और सामान्य मरम्मत कार्य। स्ट्रक्चरल इंजीनियरिंग, भूकंपीय विश्लेषण, RCC डिज़ाइन या इलेक्ट्रिकल इंजीनियरिंग का कोई विज्ञापन या दावा नहीं किया जाता जब तक योग्य विशेषज्ञ व वैध दस्तावेज़ उपलब्ध न हों।',
         },
         {
-          title: '2. पोर्टफोलियो और रंग मिक्सर अस्वीकरण',
-          body: 'पोर्टफोलियो कार्ड वास्तविक संदर्भ फ़ोटो दिखाते हैं। रंग मिक्सर में स्क्रीन पर दिखने वाले रंग वास्तविक दीवार और रोशनी से भिन्न हो सकते हैं।',
+          title: '2. पूछताछ और लिखित कोटेशन',
+          body: 'वेबसाइट पर पूछताछ भेजना कोई पक्का अनुबंध या स्वतः स्वीकृत बुकिंग नहीं है। अंतिम दर, सामग्री, समय-सीमा और भुगतान नियम साइट निरीक्षण व लिखित कोटेशन की सहमति के बाद ही लागू होते हैं।',
         },
         {
-          title: '3. मैन्युअल प्रेषण',
-          body: 'WhatsApp या ईमेल बटन दबाने से संदेश केवल तैयार होकर आपके ऐप में खुलता है। संदेश भेजने की अंतिम कार्रवाई उपयोगकर्ता स्वयं करता है।',
+          title: '3. गैलरी फ़ोटो, समीक्षाएँ और रंग मिक्सर',
+          body: 'गैलरी में "उदाहरण फ़ोटो (Reference)" और "सत्यापित पूरा कार्य" स्पष्ट रूप से अलग-अलग चिह्नित किए जाते हैं। वेबसाइट पर कोई नकली ग्राहक समीक्षा नहीं दिखाई जाती। रंग मिक्सर के डिजिटल रंग वास्तविक दीवार व रोशनी से भिन्न हो सकते हैं।',
         },
       ],
       notFoundTitle: 'पेज नहीं मिला',
@@ -769,15 +773,15 @@ export const TRANSLATIONS: Record<Language, Translations> = {
     },
     footer: {
       tagline:
-        'आर्किटेक्चर, इंजीनियरिंग, निर्माण, रेनोवेशन, पेंटिंग, पॉलिशिंग, वुडवर्क, फर्नीचर और लाइटिंग प्रोजेक्ट के लिए हिंदी/अंग्रेज़ी लिंक-आधारित मंच।',
+        'पेंटिंग, ड्यूको/PU पॉलिश, फर्नीचर, कारपेंटरी, इंटीरियर फर्निशिंग और मरम्मत कार्य के लिए विश्वसनीय स्थानीय कॉन्ट्रैक्टिंग वेबसाइट।',
       linksTitle: 'मुख्य लिंक',
       connectTitle: 'सीधा संपर्क',
-      manualNote: 'प्रत्येक बटन संबंधित ऐप/वेबसाइट खोलता है ताकि आप स्वयं समीक्षा करके संदेश भेज सकें।',
+      manualNote: 'प्रत्येक बटन संबंधित ऐप खोलता है ताकि आप स्वयं जांचकर संदेश भेजें या कॉल करें।',
       whatsappLabel: 'WhatsApp: +91 98217 42695',
       emailLabel: 'ईमेल: mnabi98217@gmail.com',
       instagramLabel: 'Instagram (@mcontractactor)',
       replayWelcome: 'स्वागत एनीमेशन फिर देखें',
-      copyright: '© 2026 BuildBridge. निःशुल्क लिंक-आधारित PWA संस्करण।',
+      copyright: '© 2026 M N CONSTRUCTION AND PAINT WORKS. पारदर्शी स्थानीय कॉन्ट्रैक्टिंग वेबसाइट।',
     },
     common: {
       sqFtUnit: 'sq ft',
@@ -803,7 +807,7 @@ export const TRANSLATIONS: Record<Language, Translations> = {
       menuClose: 'Close menu',
     },
     welcome: {
-      badge: 'BuildBridge India',
+      badge: 'M N CONSTRUCTION AND PAINT WORKS India',
       title: 'Plan your construction and interior project clearly',
       subtitle:
         'Connect with architects, engineers, contractors, builders, painters, polishers, woodwork, interiors, and lighting professionals — from targeted upgrades to turnkey builds.',
@@ -815,13 +819,13 @@ export const TRANSLATIONS: Record<Language, Translations> = {
       installBtn: 'Install App',
       guideBtn: 'Install Guide',
       guideIosBtn: 'Add to Home Screen',
-      modalTitle: 'Install BuildBridge on Your Device',
-      modalDesc: 'Add BuildBridge as a web app (PWA) for quick access on phone, tablet, or desktop.',
+      modalTitle: 'Install M N CONSTRUCTION AND PAINT WORKS on Your Device',
+      modalDesc: 'Add M N CONSTRUCTION AND PAINT WORKS as a web app (PWA) for quick access on phone, tablet, or desktop.',
       androidTitle: 'Android (Chrome / Edge)',
       androidSteps: [
         'Tap the browser menu (three dots ⋮) at the top right.',
         'Select "Install app" or "Add to Home screen".',
-        'Confirm to add BuildBridge to your home screen.',
+        'Confirm to add M N CONSTRUCTION AND PAINT WORKS to your home screen.',
       ],
       iosTitle: 'iPhone & iPad (Safari)',
       iosSteps: [
@@ -833,7 +837,7 @@ export const TRANSLATIONS: Record<Language, Translations> = {
       desktopDesc:
         'Click the install icon on the right side of the browser address bar when available, or save a bookmark.',
       availabilityNote:
-        'Note: Installation availability depends on your browser and device. BuildBridge installs directly from the web without an app store.',
+        'Note: Installation availability depends on your browser and device. M N CONSTRUCTION AND PAINT WORKS installs directly from the web without an app store.',
       doneBtn: 'Done',
       offlineBanner: 'Offline mode — cached pages work locally; network is needed to open WhatsApp or email links.',
     },
@@ -844,7 +848,7 @@ export const TRANSLATIONS: Record<Language, Translations> = {
         'A clear bilingual platform for architecture, engineering, building, contracting, renovation, painting, polishing, custom furniture, woodwork, full interiors, and lighting.',
       budgetNoteStrong: 'Transparent scope & flexible budget note:',
       budgetNoteText:
-        'BuildBridge welcomes enquiries from compact renovations and finishing work under ₹1 Lakh to turnkey builds above ₹5 Crore. Final budget and scope are confirmed strictly after discussion and site review.',
+        'M N CONSTRUCTION AND PAINT WORKS welcomes enquiries from compact renovations and finishing work under ₹1 Lakh to turnkey builds above ₹5 Crore. Final budget and scope are confirmed strictly after discussion and site review.',
       primaryCta: 'Request Appointment',
       secondaryCta: 'Browse Professionals',
       colorMixerCta: 'Try Free Color Mixer',
@@ -880,7 +884,7 @@ export const TRANSLATIONS: Record<Language, Translations> = {
       ],
       portfolioPreviewTitle: 'Work Portfolio Structure',
       portfolioPreviewDesc:
-        'We never label stock or sample images as real BuildBridge projects. Project slots below clearly reserve space for the owner’s verified work photos.',
+        'We never label stock or sample images as real M N CONSTRUCTION AND PAINT WORKS projects. Project slots below clearly reserve space for the owner’s verified work photos.',
       viewPortfolioBtn: 'Open Portfolio',
       proPreviewTitle: 'Professionals & Craft Specialists',
       proPreviewDesc:
@@ -912,7 +916,7 @@ export const TRANSLATIONS: Record<Language, Translations> = {
       filterAll: 'All Categories',
       placeholderLabel: 'अपनी वास्तविक काम की फोटो जोड़ें / Add real project photos',
       placeholderSub:
-        'No real project photos have been added here yet. We never display stock visuals as completed BuildBridge work.',
+        'No real project photos have been added here yet. We never display stock visuals as completed M N CONSTRUCTION AND PAINT WORKS work.',
       stageLabels: {
         planning: 'Planning',
         in_progress: 'In Progress',
@@ -954,7 +958,7 @@ export const TRANSLATIONS: Record<Language, Translations> = {
       whatsappDirect: 'WhatsApp',
       emailDirect: 'Email',
       noResults: 'No professionals listed under this role filter.',
-      joinTitle: 'Join BuildBridge as a Professional',
+      joinTitle: 'Join M N CONSTRUCTION AND PAINT WORKS as a Professional',
       joinSubtitle:
         'Architects, civil/structural engineers, contractors, builders, interior designers, furniture/woodwork pros, painters, polish workers, and lighting professionals can prepare a joining request below.',
       joinFields: {
@@ -1114,9 +1118,9 @@ export const TRANSLATIONS: Record<Language, Translations> = {
       title: 'Help & Frequently Asked Questions',
       subtitle:
         'Friendly bilingual guide for homeowners, customers, architects, engineers, contractors, and builders.',
-      quickInstallTitle: 'Install BuildBridge on Phone, Tablet, or Computer',
+      quickInstallTitle: 'Install M N CONSTRUCTION AND PAINT WORKS on Phone, Tablet, or Computer',
       quickInstallDesc:
-        'BuildBridge works as an installable Progressive Web App directly from your browser with no app-store download required.',
+        'M N CONSTRUCTION AND PAINT WORKS works as an installable Progressive Web App directly from your browser with no app-store download required.',
       deviceStepsTitle: 'Installation Steps by Device',
       faqsTitle: 'Frequently Asked Questions',
       faqs: [
@@ -1129,7 +1133,7 @@ export const TRANSLATIONS: Record<Language, Translations> = {
           a: 'When signed in with Supabase configured, files are stored securely in a private bucket accessible only to you and approved admins. Otherwise, files stay strictly in local browser preview for manual attachment inside WhatsApp or email.',
         },
         {
-          q: '3. What project budgets does BuildBridge handle?',
+          q: '3. What project budgets does M N CONSTRUCTION AND PAINT WORKS handle?',
           a: 'We welcome enquiries across flexible budgets — from targeted work under ₹1 Lakh to turnkey construction above ₹5 Crore. Final budget and project scope are confirmed only after discussion and technical review.',
         },
         {
@@ -1183,35 +1187,39 @@ export const TRANSLATIONS: Record<Language, Translations> = {
     },
     legal: {
       privacyTitle: 'Privacy Policy',
-      privacyUpdated: 'Edition: Free Link-Based Website',
+      privacyUpdated: 'Updated: Verified Local Contracting & Lead Privacy Policy',
       privacySections: [
         {
-          title: '1. Link-Only Data Handling',
-          body: 'This edition of BuildBridge operates without paid APIs, tracking servers, or backend user databases. Details typed into Appointment, Contact, or Join forms remain on your device to generate WhatsApp (`wa.me`) or `mailto:` links.',
+          title: '1. Customer Consent & Phone Number Privacy',
+          body: 'We collect your name, phone number, and project details strictly with your explicit consent inside the enquiry form. Customer phone numbers are never displayed publicly on the website — they are accessible only to the authorized owner/admin (protected by Supabase Auth and Row Level Security) for responding to your enquiry and preparing quotations.',
         },
         {
-          title: '2. Local Photo Preview & Browser Storage',
-          body: 'Images chosen in the Appointment form are previewed locally in your browser and are never uploaded. Only your language setting, welcome-splash state, and saved Color Mixer palettes use browser localStorage.',
+          title: '2. Secure Lead Storage & Owner-Only CSV Export',
+          body: 'When Supabase is configured, enquiries are stored securely in a private database protected by RLS policies. Only authenticated, approved owners can export lead records as CSV backups (with formula-injection protection). Without Supabase, form details stay in your browser only to prepare manual WhatsApp or email links.',
         },
         {
-          title: '3. External Apps & Services',
-          body: 'Opening WhatsApp, Email, Instagram, or Google Maps links transfers you to those respective apps/websites under their own privacy policies.',
+          title: '3. Work Photos & Private Storage',
+          body: 'Site photos uploaded by signed-in customers or the owner are stored in a private bucket (`private-enquiries`) and accessed strictly through short-lived signed URLs. Images chosen by signed-out visitors remain strictly as local browser previews until attached manually in WhatsApp or email.',
+        },
+        {
+          title: '4. External Apps (WhatsApp, Email, Phone, Maps)',
+          body: 'Clicking WhatsApp, phone call (`tel:`), email, Instagram, or Google Maps links opens those respective apps under their own privacy policies.',
         },
       ],
       termsTitle: 'Terms of Use',
-      termsUpdated: 'Plain-Language Terms',
+      termsUpdated: 'Plain-Language, Honest Terms',
       termsSections: [
         {
-          title: '1. Enquiries & Flexible Budgets',
-          body: 'Submitting an appointment request initiates an enquiry only and does not create a binding contract or guaranteed booking. Final scope and pricing are confirmed only after discussion and site/design review.',
+          title: '1. Service Scope & Technical Disclaimer',
+          body: 'M N CONSTRUCTION AND PAINT WORKS advertises only verified local contracting services: painting & finishing, Duco/PU polishing, furniture & carpentry, interior furnishing, and practical repair/maintenance work. We do not advertise structural engineering, seismic analysis, RCC design, electrical engineering, or licensed technical work unless qualified professionals and valid credentials are documented.',
         },
         {
-          title: '2. Portfolio & Color Mixer Notice',
-          body: 'Portfolio cards show curated reference imagery. Screen colors shown in the Color Mixer vary across devices and must be verified against physical paint samples.',
+          title: '2. Enquiries & Written Quotations',
+          body: 'Submitting an enquiry does not create a binding contract or auto-confirmed site visit. Final pricing, materials, timelines, and payment terms apply only after site inspection and agreement on a written quotation.',
         },
         {
-          title: '3. Manual Message Sending',
-          body: 'Buttons open WhatsApp or your email client with prefilled text. Nothing is sent automatically unless you press Send inside those apps.',
+          title: '3. Gallery Labeling, Reviews & Color Mixer',
+          body: 'Illustrative reference images are clearly distinguished from owner-verified completed work. No fake testimonials or invented ratings are published. Digital colors shown in the Color Mixer vary across screens and must be verified with physical paint samples.',
         },
       ],
       notFoundTitle: 'Page Not Found',
@@ -1220,15 +1228,15 @@ export const TRANSLATIONS: Record<Language, Translations> = {
     },
     footer: {
       tagline:
-        'Bilingual Hindi/English link-based PWA for architecture, engineering, construction, renovation, painting, polishing, furniture, woodwork, interiors, and lighting.',
+        'Trustworthy local contracting for painting, Duco/PU polishing, furniture, carpentry, interior furnishing, and repair work.',
       linksTitle: 'Navigation',
       connectTitle: 'Direct Links',
-      manualNote: 'Each link opens the corresponding app or website so you can review and send manually.',
+      manualNote: 'Each button opens your chosen app so you can review and send messages or call directly.',
       whatsappLabel: 'WhatsApp: +91 98217 42695',
       emailLabel: 'Email: mnabi98217@gmail.com',
       instagramLabel: 'Instagram (@mcontractactor)',
       replayWelcome: 'Replay Welcome Animation',
-      copyright: '© 2026 BuildBridge. Free link-based PWA edition.',
+      copyright: '© 2026 M N CONSTRUCTION AND PAINT WORKS. Transparent local contracting website.',
     },
     common: {
       sqFtUnit: 'sq ft',

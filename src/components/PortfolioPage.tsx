@@ -38,7 +38,9 @@ const CATEGORY_TO_SERVICE: Record<PortfolioCategory, ServiceId> = {
 
 export const PortfolioPage: React.FC = () => {
   const { lang, t, navigate, supabaseConfigured } = useApp();
-  const [selectedCategory, setSelectedCategory] = useState<'all' | PortfolioCategory>('all');
+  const [selectedCategory, setSelectedCategory] = useState<
+    'all' | 'painting' | 'furniture' | 'renovation' | 'maintenance'
+  >('all');
   const [showOwnerGuide, setShowOwnerGuide] = useState(false);
   const [liveItems, setLiveItems] = useState<PortfolioWorkItem[]>([]);
 
@@ -114,14 +116,66 @@ export const PortfolioPage: React.FC = () => {
     };
   }, [supabaseConfigured]);
 
+  const EXCLUDED_REF_IDS = useMemo(
+    () =>
+      new Set([
+        'port-stone-corridor',
+        'port-ref-turnkey-site',
+        'port-ref-electrical',
+        'port-ref-plumbing-bath',
+        'port-ref-waterproofing',
+        'port-ref-interior-living',
+        'port-ref-exterior-villa',
+        'port-ref-home-renovation',
+        'port-ref-painting-works',
+        'port-ref-texture-wall',
+        'port-ref-modular-kitchen',
+        'port-ref-flooring-tiles',
+        'port-ref-landscaping',
+      ]),
+    [],
+  );
+
+  const illustrativeItems = useMemo<PortfolioWorkItem[]>(
+    () =>
+      PORTFOLIO_ITEMS.filter((item) => !EXCLUDED_REF_IDS.has(item.id)).map((item) => ({
+        ...item,
+        isIllustrativeReference: true,
+      })),
+    [EXCLUDED_REF_IDS],
+  );
+
+  const visibleCategories: Array<{
+    id: 'painting' | 'furniture' | 'renovation' | 'maintenance';
+    hi: string;
+    en: string;
+  }> = useMemo(
+    () => [
+      { id: 'painting', hi: 'पेंटिंग', en: 'Painting' },
+      { id: 'furniture', hi: 'फर्नीचर', en: 'Furniture' },
+      { id: 'renovation', hi: 'रेनोवेशन', en: 'Renovation' },
+      { id: 'maintenance', hi: 'मेंटेनेंस', en: 'Maintenance' },
+    ],
+    [],
+  );
+
   const combinedItems = useMemo(() => {
-    if (liveItems.length > 0) return [...liveItems, ...PORTFOLIO_ITEMS];
-    return PORTFOLIO_ITEMS;
-  }, [liveItems]);
+    if (liveItems.length > 0) return [...liveItems, ...illustrativeItems];
+    return illustrativeItems;
+  }, [liveItems, illustrativeItems]);
 
   const filteredItems = useMemo(() => {
     if (selectedCategory === 'all') return combinedItems;
-    return combinedItems.filter((item) => item.category === selectedCategory);
+    return combinedItems.filter((item) => {
+      if (selectedCategory === 'painting') return item.category === 'painting';
+      if (selectedCategory === 'furniture')
+        return item.category === 'furniture' || item.category === 'wood_interiors' || item.category === 'polish';
+      if (selectedCategory === 'renovation')
+        return item.category === 'renovation' || item.category === 'construction';
+      if (selectedCategory === 'maintenance')
+        return item.category === 'renovation' || item.category === 'polish' || item.category === 'wood_interiors';
+      return true;
+    });
   }, [selectedCategory, combinedItems]);
 
   const photoItems = useMemo(
@@ -233,8 +287,8 @@ export const PortfolioPage: React.FC = () => {
             </h1>
             <p className="mt-2 max-w-2xl text-sm text-[#707873]">
               {lang === 'hi'
-                ? 'किसी भी फ़ोटो पर क्लिक कर फुल-स्क्रीन लाइटबॉक्स, ज़ूम (4× तक) और उच्च-रिज़ॉल्यूशन विवरण देखें।'
-                : 'Click any project photo to open the full-screen lightbox with 4× zoom, pan controls, and complete project specifications.'}
+                ? 'यहाँ मालिक द्वारा सत्यापित पूरा किया गया काम और डिज़ाइन उदाहरण (Reference Only) स्पष्ट रूप से अलग-अलग दिखाए जाते हैं। किसी भी फ़ोटो को ज़ूम (4× तक) करके देखें।'
+                : 'Owner-verified completed work and illustrative reference photos are clearly distinguished below. Tap any photo for full-screen 4× zoom.'}
             </p>
           </div>
           <button
@@ -251,6 +305,22 @@ export const PortfolioPage: React.FC = () => {
               <ChevronDown className="h-3.5 w-3.5" aria-hidden="true" />
             )}
           </button>
+        </div>
+
+        <div className="mt-4 rounded-xl border border-[#C99A35]/40 bg-[#F8F7F2] px-4 py-3 text-xs leading-relaxed text-[#202522]">
+          {liveItems.length > 0 ? (
+            <span>
+              {lang === 'hi'
+                ? `इस समय ${liveItems.length} मालिक-सत्यापित प्रोजेक्ट प्रकाशित हैं। अन्य फ़ोटो "उदाहरण फ़ोटो / Reference Only" के रूप में चिह्नित हैं।`
+                : `Showing ${liveItems.length} owner-verified project(s). All other images are clearly labeled as illustrative reference examples only.`}
+            </span>
+          ) : (
+            <span>
+              {lang === 'hi'
+                ? 'पारदर्शिता सूचना: नीचे दिखाई गई सभी फ़ोटो केवल कार्य-शैली समझने के लिए उदाहरण फ़ोटो (Reference Only) हैं — असली पूरे किए गए प्रोजेक्ट मालिक मोड से जोड़ने पर "सत्यापित पूरा कार्य" टैग के साथ सबसे ऊपर दिखेंगे।'
+                : 'Transparency notice: All photos below are illustrative reference examples to help discuss finishes and style. Verified completed jobs uploaded via Owner Mode appear first with a "Verified Completed Work" label.'}
+            </span>
+          )}
         </div>
 
         {showOwnerGuide && (
@@ -283,7 +353,7 @@ export const PortfolioPage: React.FC = () => {
         >
           {t.portfolioPage.filterAll}
         </button>
-        {PORTFOLIO_CATEGORY_LIST.map((cat) => (
+        {visibleCategories.map((cat) => (
           <button
             key={cat.id}
             type="button"
@@ -358,7 +428,21 @@ export const PortfolioPage: React.FC = () => {
                       {item.serviceLabel[lang]}
                     </span>
                     <span aria-hidden="true">·</span>
-                    <span>{t.portfolioPage.stageLabels[item.stage]}</span>
+                    <span
+                      className={
+                        item.isIllustrativeReference
+                          ? 'font-medium text-[#8A5A36]'
+                          : 'font-semibold text-[#0B3D2E]'
+                      }
+                    >
+                      {item.isIllustrativeReference
+                        ? lang === 'hi'
+                          ? 'उदाहरण फ़ोटो (Reference)'
+                          : 'Reference Example Only'
+                        : lang === 'hi'
+                          ? 'सत्यापित पूरा कार्य'
+                          : 'Verified Completed Work'}
+                    </span>
                   </div>
 
                   <h2 className="mt-2 font-display text-lg font-semibold leading-snug text-[#202522]">

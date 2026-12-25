@@ -1,5 +1,5 @@
 User-agent: *
 Allow: /
 
-# Replace buildbridge.example.com with your deployed Firebase Hosting domain before publishing
-Sitemap: https://buildbridge.example.com/sitemap.xml
+# Update with your live Netlify domain after deployment
+# Sitemap: https://YOUR-DOMAIN.netlify.app/sitemap.xml

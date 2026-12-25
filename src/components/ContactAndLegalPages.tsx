@@ -5,9 +5,11 @@ import {
   Copy,
   ExternalLink,
   Mail,
+  MapPin,
   MessageCircle,
+  Phone,
 } from 'lucide-react';
-import { SITE_CONTACT } from '../config/siteConfig';
+import { BUSINESS_NAME, SITE_CONTACT } from '../config/siteConfig';
 import { useApp } from '../context/AppContext';
 import {
   buildContactMailtoUrl,
@@ -19,8 +21,22 @@ export const ContactPage: React.FC = () => {
   const activeEmail = siteSettings?.owner_email?.trim() || SITE_CONTACT.ownerEmail;
   const activeWhatsappDigits =
     siteSettings?.whatsapp_digits?.trim() || SITE_CONTACT.whatsappDigits;
+  const activePhoneDisplay =
+    siteSettings?.business_phone?.trim() || SITE_CONTACT.whatsappDisplay;
+  const phoneHref = SITE_CONTACT.getTelHref(siteSettings?.business_phone);
   const activeInstagram =
     siteSettings?.instagram_url?.trim() || SITE_CONTACT.instagramUrl;
+  const activeFacebook =
+    siteSettings?.facebook_url?.trim() || SITE_CONTACT.facebookUrl;
+  const activeAddress =
+    siteSettings?.business_address?.trim() ||
+    (lang === 'hi' ? SITE_CONTACT.addressHi : SITE_CONTACT.addressEn);
+  const activeServiceArea =
+    siteSettings?.service_areas?.trim() ||
+    (lang === 'hi' ? SITE_CONTACT.serviceAreaHi : SITE_CONTACT.serviceAreaEn);
+  const mapsHref = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
+    siteSettings?.business_address?.trim() || SITE_CONTACT.addressEn,
+  )}`;
 
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
@@ -94,40 +110,67 @@ export const ContactPage: React.FC = () => {
       </div>
 
       {/* Direct Contact Cards */}
-      <h2 className="mt-8 font-display text-lg font-bold text-[#1C1B18]">
+      <h2 className="mt-8 font-display text-lg font-bold text-[#102A43]">
         {t.contactPage.directCardsTitle}
       </h2>
-      <div className="mt-4 grid gap-4 md:grid-cols-3">
+      <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         <div className="flex flex-col justify-between rounded-2xl border border-[#E4E0D8] bg-white p-5">
           <div>
-            <MessageCircle className="h-6 w-6 text-[#1F4D3A]" aria-hidden="true" />
+            <MessageCircle className="h-6 w-6 text-[#0B3D2E]" aria-hidden="true" />
             <h3 className="mt-3 font-display text-base font-semibold text-[#1C1B18]">
               {t.contactPage.whatsappTitle}
             </h3>
             <p className="mt-1.5 text-xs leading-relaxed text-[#5F5D57]">
-              {t.contactPage.whatsappDesc}
+              {lang === 'hi'
+                ? `${BUSINESS_NAME} से सीधे WhatsApp पर पूछताछ करें।`
+                : `Send an instant WhatsApp enquiry to ${BUSINESS_NAME}.`}
             </p>
           </div>
           <a
             href={SITE_CONTACT.getWhatsAppSimpleHref(lang, activeWhatsappDigits)}
             target="_blank"
             rel="noopener noreferrer"
-            className="mt-4 inline-flex min-h-[42px] items-center justify-center gap-2 rounded-lg bg-[#1F4D3A] px-4 py-2 text-xs font-semibold text-[#F7F5F0] hover:bg-[#16382A]"
+            className="mt-4 inline-flex min-h-[42px] items-center justify-center gap-2 rounded-lg bg-[#0B3D2E] px-4 py-2 text-xs font-semibold text-[#F8F7F2] hover:bg-[#072B20]"
           >
+            <MessageCircle className="h-4 w-4 text-[#25D366]" aria-hidden="true" />
             {t.contactPage.whatsappBtn}
           </a>
         </div>
 
         <div className="flex flex-col justify-between rounded-2xl border border-[#E4E0D8] bg-white p-5">
           <div>
-            <Mail className="h-6 w-6 text-[#1F4D3A]" aria-hidden="true" />
+            <Phone className="h-6 w-6 text-[#102A43]" aria-hidden="true" />
+            <h3 className="mt-3 font-display text-base font-semibold text-[#1C1B18]">
+              {lang === 'hi' ? 'सीधी कॉल करें' : 'Call Now'}
+            </h3>
+            <p className="mt-1.5 text-xs leading-relaxed text-[#5F5D57]">
+              {lang === 'hi'
+                ? 'साइट विज़िट और दरों के लिए सीधे बात करें।'
+                : 'Speak directly for site visits, schedules, and estimates.'}
+            </p>
+            <p className="mt-2 font-mono-num text-xs font-semibold text-[#102A43]">
+              {activePhoneDisplay}
+            </p>
+          </div>
+          <a
+            href={phoneHref}
+            className="mt-4 inline-flex min-h-[42px] items-center justify-center gap-2 rounded-lg bg-[#102A43] px-4 py-2 text-xs font-semibold text-[#F8F7F2] hover:bg-[#0B2034]"
+          >
+            <Phone className="h-4 w-4 text-[#C99A35]" aria-hidden="true" />
+            {lang === 'hi' ? 'कॉल करें' : 'Call Now'}
+          </a>
+        </div>
+
+        <div className="flex flex-col justify-between rounded-2xl border border-[#E4E0D8] bg-white p-5">
+          <div>
+            <Mail className="h-6 w-6 text-[#0B3D2E]" aria-hidden="true" />
             <h3 className="mt-3 font-display text-base font-semibold text-[#1C1B18]">
               {t.contactPage.emailTitle}
             </h3>
             <p className="mt-1.5 text-xs leading-relaxed text-[#5F5D57]">
               {t.contactPage.emailDesc}
             </p>
-            <p className="mt-2 font-mono-num text-xs font-medium text-[#1C1B18]">
+            <p className="mt-2 break-all font-mono-num text-xs font-medium text-[#1C1B18]">
               {activeEmail}
             </p>
           </div>
@@ -145,7 +188,7 @@ export const ContactPage: React.FC = () => {
               className="inline-flex min-h-[42px] items-center justify-center gap-1 rounded-lg border border-[#D8D3C8] bg-white px-3 py-2 text-xs font-medium text-[#1C1B18] hover:bg-[#EDEAE2]"
             >
               {copiedEmail ? (
-                <Check className="h-3.5 w-3.5 text-[#1F4D3A]" />
+                <Check className="h-3.5 w-3.5 text-[#0B3D2E]" />
               ) : (
                 <Copy className="h-3.5 w-3.5" />
               )}
@@ -156,23 +199,65 @@ export const ContactPage: React.FC = () => {
 
         <div className="flex flex-col justify-between rounded-2xl border border-[#E4E0D8] bg-white p-5">
           <div>
-            <ExternalLink className="h-6 w-6 text-[#1F4D3A]" aria-hidden="true" />
+            <ExternalLink className="h-6 w-6 text-[#0B3D2E]" aria-hidden="true" />
             <h3 className="mt-3 font-display text-base font-semibold text-[#1C1B18]">
-              {t.contactPage.instagramTitle}
+              {lang === 'hi' ? 'सोशल मीडिया' : 'Social Profiles'}
             </h3>
             <p className="mt-1.5 text-xs leading-relaxed text-[#5F5D57]">
-              {t.contactPage.instagramDesc}
+              {lang === 'hi'
+                ? 'कार्य अपडेट और फ़ोटो के लिए जुड़ें।'
+                : 'Follow verified updates and photos on social channels.'}
             </p>
           </div>
-          <a
-            href={activeInstagram}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="mt-4 inline-flex min-h-[42px] items-center justify-center gap-2 rounded-lg border border-[#D8D3C8] bg-[#FAF9F6] px-4 py-2 text-xs font-semibold text-[#1C1B18] hover:bg-[#EDEAE2]"
-          >
-            {t.contactPage.instagramBtn}
-          </a>
+          <div className="mt-4 flex flex-col gap-2">
+            {activeInstagram && (
+              <a
+                href={activeInstagram}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex min-h-[40px] items-center justify-center gap-2 rounded-lg border border-[#D8D3C8] bg-[#FAF9F6] px-4 py-2 text-xs font-semibold text-[#1C1B18] hover:bg-[#EDEAE2]"
+              >
+                Instagram
+              </a>
+            )}
+            {activeFacebook && (
+              <a
+                href={activeFacebook}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex min-h-[40px] items-center justify-center gap-2 rounded-lg border border-[#D8D3C8] bg-[#FAF9F6] px-4 py-2 text-xs font-semibold text-[#1C1B18] hover:bg-[#EDEAE2]"
+              >
+                Facebook
+              </a>
+            )}
+          </div>
         </div>
+      </div>
+
+      {/* Location & Service Area Strip */}
+      <div className="mt-5 flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-[#D8D3C8] bg-[#F8F7F2] p-5">
+        <div className="flex items-start gap-3">
+          <MapPin className="mt-0.5 h-5 w-5 shrink-0 text-[#0B3D2E]" aria-hidden="true" />
+          <div className="text-xs leading-relaxed">
+            <p className="font-display text-sm font-bold text-[#102A43]">
+              {lang === 'hi' ? 'पता व सेवा क्षेत्र' : 'Location & Service Area'}
+            </p>
+            <p className="mt-0.5 font-medium text-[#202522]">{activeAddress}</p>
+            <p className="mt-0.5 text-[#5F5D57]">
+              {lang === 'hi' ? 'सेवा क्षेत्र: ' : 'Service Area: '}
+              {activeServiceArea}
+            </p>
+          </div>
+        </div>
+        <a
+          href={mapsHref}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-flex min-h-[40px] items-center gap-1.5 rounded-lg border border-[#0B3D2E]/30 bg-white px-4 py-2 text-xs font-semibold text-[#0B3D2E] hover:bg-[#EDEAE2] whitespace-nowrap"
+        >
+          <MapPin className="h-3.5 w-3.5 text-[#C99A35]" aria-hidden="true" />
+          {lang === 'hi' ? 'Google Maps पर देखें' : 'Open in Google Maps'}
+        </a>
       </div>
 
       {/* Link-Only Message Composer */}

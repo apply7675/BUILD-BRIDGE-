@@ -909,7 +909,7 @@ export const AuthPage: React.FC = () => {
             <p className="mt-0.5 text-[11px] leading-relaxed text-[#5F5D57]">
               {lang === 'hi'
                 ? 'आप बिना लॉगिन किए सीधे WhatsApp पर अपनी आवश्यकता या जुड़ने की जानकारी भेज सकते हैं।'
-                : 'You can message BuildBridge directly on WhatsApp without creating an account first.'}
+                : 'You can message M N CONSTRUCTION AND PAINT WORKS directly on WhatsApp without creating an account first.'}
             </p>
           </div>
           <a

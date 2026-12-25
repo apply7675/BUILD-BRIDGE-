@@ -312,7 +312,7 @@ export const QuantityCalculatorsTool: React.FC = () => {
       mepChecklistSummary,
     };
     if (format === 'json') {
-      downloadJson(payload, `buildbridge-qty-${activeCalc}.json`);
+      downloadJson(payload, `mn-construction-qty-${activeCalc}.json`);
     } else {
       downloadCsv(
         [
@@ -330,7 +330,7 @@ export const QuantityCalculatorsTool: React.FC = () => {
           ['Woodwork 8x4 Plywood Sheets', woodResult.sheets8x4],
           ['Lighting Approx Fixture Count', lightingResult.fixtureCount],
         ],
-        `buildbridge-qty-${activeCalc}.csv`,
+        `mn-construction-qty-${activeCalc}.csv`,
       );
     }
   };

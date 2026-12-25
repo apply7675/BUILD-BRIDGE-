@@ -8,29 +8,53 @@ import {
   FolderKanban,
   MessageCircle,
   Palette,
+  Phone,
   Ruler,
   ShieldCheck,
   Users,
 } from 'lucide-react';
-import { ALL_SERVICES, SITE_CONTACT } from '../config/siteConfig';
+import {
+  BUSINESS_NAME,
+  BUSINESS_TAGLINE,
+  BUSINESS_TAGLINE_HI,
+  NON_OFFERED_TECHNICAL_NOTICE,
+  SITE_CONTACT,
+  VERIFIED_PUBLIC_SERVICES,
+  VERIFIED_SERVICE_ID_SET,
+} from '../config/siteConfig';
 import { useApp } from '../context/AppContext';
-import { PORTFOLIO_ITEMS, PROFESSIONAL_LISTINGS } from '../data/siteData';
+import { PORTFOLIO_ITEMS } from '../data/siteData';
 import { getServiceVisual } from '../data/serviceVisuals';
 import { InstallAndSharePanel } from './InstallAndSharePanel';
 import { PWAInstallButton } from './PWAInstallButton';
 import { ReviewsSection } from './ReviewsSection';
 import { ServiceDetailModal, type ServiceItemShape } from './ServiceDetailModal';
 
+const HOME_REFERENCE_IDS = new Set([
+  'port-door-cnc-gold',
+  'port-door-walnut-fluted',
+  'port-salon-fluted',
+  'port-door-medallion',
+]);
+
 export const HomePage: React.FC = () => {
   const { lang, t, navigate, siteSettings } = useApp();
   const [selectedService, setSelectedService] = React.useState<ServiceItemShape | null>(null);
 
-  const servicesSource =
-    siteSettings?.services_overrides && siteSettings.services_overrides.length > 0
-      ? siteSettings.services_overrides
-      : ALL_SERVICES;
-  const previewServices = servicesSource.slice(0, 12);
-  const featuredGallery = PORTFOLIO_ITEMS.slice(0, 4);
+  const servicesSource = React.useMemo(() => {
+    const overrides = siteSettings?.services_overrides;
+    if (overrides && overrides.length > 0) {
+      const filtered = overrides.filter((s) => VERIFIED_SERVICE_ID_SET.has(s.id));
+      if (filtered.length > 0) return filtered;
+    }
+    return VERIFIED_PUBLIC_SERVICES;
+  }, [siteSettings?.services_overrides]);
+
+  const featuredGallery = React.useMemo(
+    () => PORTFOLIO_ITEMS.filter((item) => HOME_REFERENCE_IDS.has(item.id)),
+    [],
+  );
+  const phoneHref = SITE_CONTACT.getTelHref(siteSettings?.business_phone);
   const waHref = SITE_CONTACT.getWhatsAppSimpleHref(lang, siteSettings?.whatsapp_digits);
 
   const noticeText =
@@ -40,20 +64,20 @@ export const HomePage: React.FC = () => {
 
   const highlights = [
     {
-      label: lang === 'hi' ? 'बजट दायरा' : 'Project Budgets',
-      value: lang === 'hi' ? '₹1 लाख से ₹5 करोड़+' : 'Flexible Tiers',
+      label: lang === 'hi' ? 'कुशल कारीगर टीम' : 'Skilled Labour Team',
+      value: lang === 'hi' ? 'पेंट · फर्नीचर · रिपेयर' : 'Paint · Wood · Repair',
     },
     {
-      label: lang === 'hi' ? 'सेवा श्रेणियाँ' : 'Service Categories',
-      value: lang === 'hi' ? '24+ विशेषज्ञताएँ' : '24+ Trades',
+      label: lang === 'hi' ? 'पारदर्शी कोटेशन' : 'Transparent Quotations',
+      value: lang === 'hi' ? 'काम से पहले लिखित हिसाब' : 'Written Quote First',
     },
     {
-      label: lang === 'hi' ? 'संपर्क माध्यम' : 'Enquiry Model',
-      value: lang === 'hi' ? 'सीधा WhatsApp लिंक' : 'Link-Based WhatsApp',
+      label: lang === 'hi' ? 'प्रोजेक्ट-आधारित कार्य' : 'Project-Based Work',
+      value: lang === 'hi' ? 'घर, स्कूल व ऑफिस' : 'Home, School & Office',
     },
     {
-      label: lang === 'hi' ? 'निःशुल्क टूल्स' : 'Free Work Tools',
-      value: lang === 'hi' ? '7 टूल्स + रंग मिक्सर' : '7 Tools + PWA',
+      label: lang === 'hi' ? 'सीधा ग्राहक संवाद' : 'Customer Communication',
+      value: lang === 'hi' ? 'WhatsApp व सीधी कॉल' : 'Call & WhatsApp Direct',
     },
   ];
 
@@ -76,28 +100,28 @@ export const HomePage: React.FC = () => {
             {/* Left Copy & Primary CTA */}
             <div className="flex flex-col justify-center lg:col-span-7">
               <p className="text-xs font-bold uppercase tracking-[0.12em] text-[#0B3D2E]">
-                {lang === 'hi'
-                  ? 'निर्माण, आर्किटेक्चर और इंटीरियर मार्केटप्लेस'
-                  : 'Construction, Architecture & Interiors Marketplace'}
+                {BUSINESS_NAME} · {lang === 'hi' ? 'मुरादाबाद, उ.प्र.' : 'Moradabad, UP'}
               </p>
               <h1
-                className="mt-3 font-display text-3xl font-bold leading-tight tracking-tight text-[#202522] sm:text-4xl lg:text-[2.75rem]"
+                className="mt-3 font-display text-3xl font-bold leading-tight tracking-tight text-[#102A43] sm:text-4xl lg:text-[2.65rem]"
                 style={{ textWrap: 'balance' }}
               >
-                {t.home.heroTitle}
+                {lang === 'hi' ? BUSINESS_TAGLINE_HI : BUSINESS_TAGLINE}
               </h1>
-              <p className="mt-4 max-w-2xl text-base leading-relaxed text-[#707873]">
-                {t.home.heroDesc}
+              <p className="mt-4 max-w-2xl text-base leading-relaxed text-[#5F5D57]">
+                {lang === 'hi'
+                  ? 'मुरादाबाद और आसपास के क्षेत्रों में इंटीरियर व एक्सटीरियर पेंटिंग, वॉल टेक्सचर, वाटरप्रूफिंग, ड्यूको/PU वुड पॉलिश, फर्नीचर, कारपेंटरी, नॉन-स्ट्रक्चरल रेनोवेशन और बिल्डिंग मेंटेनेंस — लिखित कोटेशन और सीधी बातचीत के साथ।'
+                  : 'Trusted painting contractor in Moradabad for interior & exterior house painting, commercial & school painting, wall texture, waterproofing, furniture & carpentry (including Duco, PU & wood polish), non-structural renovation, and building maintenance.'}
               </p>
 
               <div className="mt-5 rounded-xl border border-[#D8D3C8] bg-[#EDEAE2]/80 p-4 text-xs leading-relaxed text-[#202522]">
                 <strong className="font-semibold text-[#0B3D2E]">
-                  {lang === 'hi' ? 'पारदर्शी दायरा और बजट:' : 'Transparent scope & budget:'}
+                  {lang === 'hi' ? 'कार्य अनुभव (मालिक-घोषित):' : 'Experience (Owner-Declared):'}
                 </strong>{' '}
-                <span className="text-[#707873]">
+                <span className="text-[#5F5D57]">
                   {lang === 'hi'
-                    ? 'छोटे मरम्मत/पेंटिंग प्रोजेक्ट से लेकर पूरे घर निर्माण, कमर्शियल इंटीरियर और बहु-करोड़ कार्य तक — अंतिम लागत व समय-सीमा हमेशा चर्चा और साइट समीक्षा के बाद तय होती है।'
-                    : 'Enquiries welcome across flexible budgets — from focused interior upgrades to full turnkey residential and commercial builds. Final scope and pricing are confirmed only after site review.'}
+                    ? '20+ वर्षों का व्यावहारिक कॉन्ट्रैक्टिंग अनुभव मालिक द्वारा घोषित है (सत्यापन के अधीन)। हम केवल उपलब्ध और वास्तविक सेवाएँ ही प्रदान करते हैं।'
+                    : '20+ years of practical contracting experience as stated by the owner (subject to owner verification). We advertise only verified, currently available services.'}
                 </span>
               </div>
 
@@ -105,19 +129,26 @@ export const HomePage: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => navigate('appointment')}
-                  className="inline-flex min-h-[46px] items-center gap-2 rounded-lg bg-[#0B3D2E] px-5 py-2.5 text-sm font-semibold text-[#F8F7F2] transition-colors hover:bg-[#072B20] whitespace-nowrap"
+                  className="inline-flex min-h-[48px] items-center gap-2 rounded-lg bg-[#0B3D2E] px-5 py-2.5 text-sm font-semibold text-[#F8F7F2] transition-colors hover:bg-[#072B20] whitespace-nowrap"
                 >
-                  {lang === 'hi' ? 'प्रोजेक्ट पूछताछ शुरू करें' : 'Start Project Enquiry'}
+                  {lang === 'hi' ? 'कोटेशन का अनुरोध करें' : 'Request a Quote'}
                   <ArrowRight className="h-4 w-4 text-[#C99A35]" aria-hidden="true" />
                 </button>
                 <a
                   href={waHref}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex min-h-[46px] items-center gap-2 rounded-lg border border-[#0B3D2E]/30 bg-white px-4 py-2.5 text-sm font-semibold text-[#0B3D2E] transition-colors hover:bg-[#EDEAE2] whitespace-nowrap"
+                  className="inline-flex min-h-[48px] items-center gap-2 rounded-lg border border-[#0B3D2E]/30 bg-white px-4 py-2.5 text-sm font-semibold text-[#0B3D2E] transition-colors hover:bg-[#EDEAE2] whitespace-nowrap"
                 >
-                  <MessageCircle className="h-4 w-4 text-[#0B3D2E]" aria-hidden="true" />
-                  {lang === 'hi' ? 'WhatsApp पर चर्चा करें' : 'Discuss on WhatsApp'}
+                  <MessageCircle className="h-4 w-4 text-[#25D366]" aria-hidden="true" />
+                  {lang === 'hi' ? 'WhatsApp करें' : 'WhatsApp'}
+                </a>
+                <a
+                  href={phoneHref}
+                  className="inline-flex min-h-[48px] items-center gap-2 rounded-lg border border-[#102A43]/25 bg-white px-4 py-2.5 text-sm font-semibold text-[#102A43] transition-colors hover:bg-[#EDEAE2] whitespace-nowrap"
+                >
+                  <Phone className="h-4 w-4 text-[#C99A35]" aria-hidden="true" />
+                  {lang === 'hi' ? 'कॉल करें' : 'Call Now'}
                 </a>
                 <PWAInstallButton />
               </div>
@@ -126,11 +157,13 @@ export const HomePage: React.FC = () => {
             {/* Right Curated Showcase Preview Card */}
             <div className="flex flex-col justify-between rounded-2xl border border-[#E4E0D8] bg-white p-5 sm:p-6 lg:col-span-5">
               <div>
-                <div className="flex items-center justify-between text-xs text-[#707873]">
+                <div className="flex items-center justify-between gap-2 text-xs text-[#707873]">
                   <span className="font-semibold text-[#0B3D2E]">
-                    {lang === 'hi' ? 'चयनित कार्य झलकियाँ' : 'Curated Work Preview'}
+                    {lang === 'hi' ? 'कार्य-शैली उदाहरण (Reference)' : 'Reference Examples Only'}
                   </span>
-                  <span className="font-mono-num">{PORTFOLIO_ITEMS.length} {lang === 'hi' ? 'फ़ोटो' : 'Photos'}</span>
+                  <span className="text-[11px] font-medium text-[#8A5A36]">
+                    {lang === 'hi' ? 'केवल समझाने हेतु' : 'Illustrative'}
+                  </span>
                 </div>
 
                 <div className="mt-4 grid grid-cols-2 gap-2.5">
@@ -199,10 +232,12 @@ export const HomePage: React.FC = () => {
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
             <h2 className="font-display text-2xl font-bold tracking-tight text-[#1C1B18] sm:text-3xl">
-              {t.home.servicesTitle}
+              {lang === 'hi' ? 'हमारी उपलब्ध और सत्यापित सेवाएँ' : 'Our Verified Services'}
             </h2>
             <p className="mt-2 max-w-2xl text-sm text-[#5F5D57]">
-              {t.home.servicesDesc}
+              {lang === 'hi'
+                ? 'किसी भी फ़ोटो पर टैप करके हिंदी व अंग्रेज़ी में जानें कि उसमें क्या काम होता है, या सीधे WhatsApp पर पूछें।'
+                : 'Tap any photo to read what is included in Hindi and English, or send a direct WhatsApp enquiry.'}
             </p>
           </div>
           <button
@@ -216,12 +251,12 @@ export const HomePage: React.FC = () => {
         </div>
 
         <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {previewServices.map((srv, idx) => {
+          {servicesSource.map((srv, idx) => {
             const visual = getServiceVisual(srv.id);
             const waServiceMsg =
               lang === 'hi'
-                ? `नमस्ते BuildBridge, मुझे "${srv.hi} (${srv.en})" सेवा के बारे में जानकारी चाहिए।`
-                : `Hi BuildBridge, I would like to ask about "${srv.en} (${srv.hi})".`;
+                ? `नमस्ते ${BUSINESS_NAME}, मुझे "${srv.hi} (${srv.en})" सेवा के बारे में जानकारी चाहिए।`
+                : `Hello, I would like to enquire about "${srv.en}" from ${BUSINESS_NAME}.`;
             const waServiceHref = SITE_CONTACT.getWhatsAppCustomHref(
               waServiceMsg,
               siteSettings?.whatsapp_digits,
@@ -291,12 +326,16 @@ export const HomePage: React.FC = () => {
           })}
         </div>
 
-        <div className="mt-6 flex flex-wrap items-center justify-between gap-4 rounded-xl border border-[#D8D3C8] bg-[#EDEAE2] px-5 py-4">
+        <div className="mt-5 rounded-xl border border-[#D8D3C8] bg-white px-5 py-3.5 text-xs leading-relaxed text-[#5F5D57]">
+          {NON_OFFERED_TECHNICAL_NOTICE[lang]}
+        </div>
+
+        <div className="mt-4 flex flex-wrap items-center justify-between gap-4 rounded-xl border border-[#D8D3C8] bg-[#EDEAE2] px-5 py-4">
           <p className="text-sm font-medium text-[#1C1B18]">{t.home.customConsultLabel}</p>
           <button
             type="button"
             onClick={() => navigate('appointment', { serviceId: 'other' })}
-            className="inline-flex min-h-[40px] items-center gap-2 rounded-lg bg-[#1C1B18] px-4 py-2 text-xs font-semibold text-[#F7F5F0] hover:bg-[#32302B] whitespace-nowrap"
+            className="inline-flex min-h-[44px] items-center gap-2 rounded-lg bg-[#1C1B18] px-4 py-2 text-xs font-semibold text-[#F7F5F0] hover:bg-[#32302B] whitespace-nowrap"
           >
             {t.servicesPage.customBoxBtn}
           </button>
@@ -334,21 +373,21 @@ export const HomePage: React.FC = () => {
         </div>
       </section>
 
-      {/* Portfolio & Professionals Two-Column Bridge */}
+      {/* About Contractor & Honest Gallery Two-Column Bridge */}
       <section className="mx-auto max-w-7xl px-4 pt-14 sm:px-6 lg:px-8">
         <div className="grid gap-6 md:grid-cols-2">
           <div className="flex flex-col justify-between rounded-2xl border border-[#E4E0D8] bg-white p-6">
             <div>
               <FolderKanban className="h-6 w-6 text-[#1F4D3A]" aria-hidden="true" />
               <h2 className="mt-4 font-display text-xl font-bold text-[#1C1B18]">
-                {t.home.portfolioPreviewTitle}
+                {lang === 'hi'
+                  ? 'कार्य गैलरी और उदाहरण फ़ोटो'
+                  : 'Project Gallery & Reference Photos'}
               </h2>
               <p className="mt-2 text-sm leading-relaxed text-[#5F5D57]">
-                {t.home.portfolioPreviewDesc}
-              </p>
-              <p className="mt-3 font-mono-num text-xs text-[#5F5D57]">
-                {PORTFOLIO_ITEMS.length}{' '}
-                {lang === 'hi' ? 'कार्य श्रेणियाँ तैयार' : 'portfolio categories structured'}
+                {lang === 'hi'
+                  ? 'हम किसी भी उदाहरण फ़ोटो को अपना पूरा किया हुआ प्रोजेक्ट नहीं बताते। मालिक द्वारा जोड़ा गया असली काम "सत्यापित पूरा कार्य" टैग के साथ अलग से दिखता है।'
+                  : `We never pass reference photos off as completed ${BUSINESS_NAME} jobs. Owner-verified work uploaded through Owner Mode is displayed first and labeled clearly.`}
               </p>
             </div>
             <div className="mt-6">
@@ -367,31 +406,31 @@ export const HomePage: React.FC = () => {
             <div>
               <Users className="h-6 w-6 text-[#1F4D3A]" aria-hidden="true" />
               <h2 className="mt-4 font-display text-xl font-bold text-[#1C1B18]">
-                {t.home.proPreviewTitle}
+                {lang === 'hi'
+                  ? 'ठेकेदार परिचय व कार्य दृष्टिकोण'
+                  : 'About the Contractor & Work Approach'}
               </h2>
               <p className="mt-2 text-sm leading-relaxed text-[#5F5D57]">
-                {t.home.proPreviewDesc}
-              </p>
-              <p className="mt-3 font-mono-num text-xs text-[#5F5D57]">
-                {PROFESSIONAL_LISTINGS.length}{' '}
-                {lang === 'hi' ? 'विशेषज्ञ भूमिका स्लॉट' : 'specialist trade slots'}
+                {lang === 'hi'
+                  ? `${BUSINESS_NAME} (पाकबड़ा, मुरादाबाद) सीधे संपर्क, साफ़ नाप, लिखित कोटेशन और मालिक की देखरेख पर काम करता है। 20+ वर्षों का अनुभव मालिक-घोषित है और कोई झूठा प्रमाण-पत्र या GSTIN दावा नहीं किया जाता।`
+                  : `${BUSINESS_NAME} (Pakbara, Moradabad) focuses on direct contact, honest site measurements, and written quotations before work starts. No fabricated licenses, GST claims, or fake project certificates are published.`}
               </p>
             </div>
             <div className="mt-6 flex flex-wrap gap-3">
               <button
                 type="button"
-                onClick={() => navigate('professionals')}
-                className="inline-flex min-h-[44px] items-center gap-2 rounded-lg bg-[#1F4D3A] px-4 py-2 text-sm font-semibold text-[#F7F5F0] hover:bg-[#16382A]"
+                onClick={() => navigate('about')}
+                className="inline-flex min-h-[44px] items-center gap-2 rounded-lg bg-[#0B3D2E] px-4 py-2 text-sm font-semibold text-[#F8F7F2] hover:bg-[#072B20]"
               >
-                {t.home.viewProsBtn}
+                {lang === 'hi' ? 'हमारे बारे में जानें' : 'About Us'}
               </button>
               <button
                 type="button"
-                onClick={() => navigate('join-professional')}
+                onClick={() => navigate('contact')}
                 className="inline-flex min-h-[44px] items-center gap-2 rounded-lg border border-[#D8D3C8] bg-[#FAF9F6] px-4 py-2 text-sm font-medium text-[#1C1B18] hover:bg-[#EDEAE2]"
               >
-                <Compass className="h-4 w-4 text-[#1F4D3A]" aria-hidden="true" />
-                {t.home.joinProBtn}
+                <MessageCircle className="h-4 w-4 text-[#1F4D3A]" aria-hidden="true" />
+                {lang === 'hi' ? 'संपर्क करें' : 'Contact Us'}
               </button>
             </div>
           </div>
@@ -484,8 +523,8 @@ export const HomePage: React.FC = () => {
           })}
         </div>
 
-        {/* Why Choose BuildBridge Strip */}
-        <div className="rounded-2xl border border-[#0B3D2E]/15 bg-[#0B3D2E] p-6 text-[#F8F7F2] sm:p-8">
+        {/* Why Choose M N CONSTRUCTION AND PAINT WORKS Strip */}
+        <div className="rounded-2xl border border-[#0B3D2E]/15 bg-[#102A43] p-6 text-[#F8F7F2] sm:p-8">
           <div className="grid gap-6 md:grid-cols-3">
             <div className="flex items-start gap-3">
               <ShieldCheck className="mt-0.5 h-5 w-5 shrink-0 text-[#C99A35]" />

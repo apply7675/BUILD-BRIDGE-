@@ -27,6 +27,7 @@ import {
 import { useApp } from '../context/AppContext';
 import { TRANSLATIONS } from '../i18n/translations';
 import { SupabaseSetupNotice } from './SupabaseSetupNotice';
+import { OwnerModeDashboard } from './owner/OwnerModeDashboard';
 import { logAdminAuditEvent, supabase } from '../lib/supabaseClient';
 import type {
   AdminAuditLog,
@@ -66,6 +67,7 @@ export const AdminDashboardPage: React.FC = () => {
     navigate,
   } = useApp();
 
+  const [ownerSimpleView, setOwnerSimpleView] = useState(true);
   const [tab, setTab] = useState<AdminTab>('overview');
   const [loadingData, setLoadingData] = useState(false);
   const [feedback, setFeedback] = useState<string | null>(null);
@@ -104,7 +106,7 @@ export const AdminDashboardPage: React.FC = () => {
   const [pfImages, setPfImages] = useState<PortfolioImageItem[]>([]);
 
   // Site settings & bilingual overrides form
-  const [brandName, setBrandName] = useState('BuildBridge');
+  const [brandName, setBrandName] = useState('M N CONSTRUCTION AND PAINT WORKS');
   const [logoUrl, setLogoUrl] = useState('');
   const [iconUrl, setIconUrl] = useState('');
   const [whatsappDigits, setWhatsappDigits] = useState('919821742695');
@@ -127,7 +129,7 @@ export const AdminDashboardPage: React.FC = () => {
 
   useEffect(() => {
     if (siteSettings) {
-      setBrandName(siteSettings.brand_name || 'BuildBridge');
+      setBrandName(siteSettings.brand_name || 'M N CONSTRUCTION AND PAINT WORKS');
       setLogoUrl(siteSettings.logo_url || '');
       setIconUrl(siteSettings.icon_url || '');
       setWhatsappDigits(siteSettings.whatsapp_digits || '919821742695');
@@ -580,7 +582,7 @@ export const AdminDashboardPage: React.FC = () => {
 
     const { error } = await supabase.from('site_settings').upsert({
       id: 'main',
-      brand_name: brandName.trim() || 'BuildBridge',
+      brand_name: brandName.trim() || 'M N CONSTRUCTION AND PAINT WORKS',
       logo_url: logoUrl.trim(),
       icon_url: iconUrl.trim(),
       whatsapp_digits: whatsappDigits.replace(/[^\d]/g, '') || '919821742695',
@@ -700,15 +702,33 @@ export const AdminDashboardPage: React.FC = () => {
           <p className="mt-1 max-w-3xl text-sm text-[#5F5D57]">{ta.admin.subtitle}</p>
         </div>
 
-        <label className="flex items-center gap-2 rounded-lg border border-[#D8D3C8] bg-white px-3 py-2 text-xs font-medium cursor-pointer">
-          <input
-            type="checkbox"
-            checked={showArchived}
-            onChange={(e) => setShowArchived(e.target.checked)}
-            className="h-4 w-4 accent-[#1F4D3A]"
-          />
-          <span>{lang === 'hi' ? 'आर्काइव आइटम दिखाएँ' : 'Show Archived Items'}</span>
-        </label>
+        <div className="flex flex-wrap items-center gap-2">
+          <button
+            type="button"
+            onClick={() => setOwnerSimpleView((v) => !v)}
+            className={`min-h-[44px] rounded-xl px-4 py-2 text-xs font-bold transition-colors ${
+              ownerSimpleView
+                ? 'border border-[#0B3D2E] bg-white text-[#0B3D2E] hover:bg-[#ECF4F1]'
+                : 'bg-[#0B3D2E] text-[#F8F7F2] hover:bg-[#072B20]'
+            }`}
+          >
+            {ownerSimpleView
+              ? 'एडवांस एडमिन / Advanced Admin'
+              : '← आसान मालिक मोड (Owner Mode)'}
+          </button>
+
+          {!ownerSimpleView && (
+            <label className="flex items-center gap-2 rounded-lg border border-[#D8D3C8] bg-white px-3 py-2 text-xs font-medium cursor-pointer">
+              <input
+                type="checkbox"
+                checked={showArchived}
+                onChange={(e) => setShowArchived(e.target.checked)}
+                className="h-4 w-4 accent-[#1F4D3A]"
+              />
+              <span>{lang === 'hi' ? 'आर्काइव आइटम दिखाएँ' : 'Show Archived Items'}</span>
+            </label>
+          )}
+        </div>
       </div>
 
       {feedback && (
@@ -727,39 +747,52 @@ export const AdminDashboardPage: React.FC = () => {
         </div>
       )}
 
-      {/* Admin Navigation Tabs */}
-      <div className="mt-6 flex flex-wrap gap-2">
-        {(
-          [
-            { id: 'overview', label: ta.admin.tabs.overview },
-            { id: 'appointments', label: ta.admin.tabs.appointments },
-            { id: 'profiles', label: ta.admin.tabs.profiles },
-            { id: 'portfolio', label: ta.admin.tabs.portfolio },
-            { id: 'moderation', label: ta.admin.tabs.moderation },
-            { id: 'content', label: ta.admin.tabs.content },
-            { id: 'audit', label: ta.admin.tabs.audit },
-          ] as Array<{ id: AdminTab; label: string }>
-        ).map((item) => (
-          <button
-            key={item.id}
-            type="button"
-            onClick={() => setTab(item.id)}
-            className={`min-h-[40px] rounded-lg px-4 py-2 text-xs font-semibold transition-colors ${
-              tab === item.id
-                ? 'bg-[#1C1B18] text-[#F7F5F0]'
-                : 'border border-[#D8D3C8] bg-white text-[#1C1B18] hover:bg-[#F1EEE7]'
-            }`}
-          >
-            {item.label}
-          </button>
-        ))}
-      </div>
+      {ownerSimpleView ? (
+        <OwnerModeDashboard
+          appointments={appointments}
+          adminEmail={adminEmail}
+          lang={lang}
+          signedUrls={signedUrls}
+          onGetSignedUrl={handleGetSignedUrl}
+          onReload={loadAllAdminData}
+          onOpenQuotationMaker={() => navigate('quotation-maker')}
+          onFeedback={setFeedback}
+        />
+      ) : (
+        <>
+          {/* Admin Navigation Tabs */}
+          <div className="mt-6 flex flex-wrap gap-2">
+            {(
+              [
+                { id: 'overview', label: ta.admin.tabs.overview },
+                { id: 'appointments', label: ta.admin.tabs.appointments },
+                { id: 'profiles', label: ta.admin.tabs.profiles },
+                { id: 'portfolio', label: ta.admin.tabs.portfolio },
+                { id: 'moderation', label: ta.admin.tabs.moderation },
+                { id: 'content', label: ta.admin.tabs.content },
+                { id: 'audit', label: ta.admin.tabs.audit },
+              ] as Array<{ id: AdminTab; label: string }>
+            ).map((item) => (
+              <button
+                key={item.id}
+                type="button"
+                onClick={() => setTab(item.id)}
+                className={`min-h-[40px] rounded-lg px-4 py-2 text-xs font-semibold transition-colors ${
+                  tab === item.id
+                    ? 'bg-[#1C1B18] text-[#F7F5F0]'
+                    : 'border border-[#D8D3C8] bg-white text-[#1C1B18] hover:bg-[#F1EEE7]'
+                }`}
+              >
+                {item.label}
+              </button>
+            ))}
+          </div>
 
-      {loadingData && (
-        <p className="mt-4 text-xs text-[#5F5D57]">
-          {lang === 'hi' ? 'डेटा सिंक हो रहा है...' : 'Syncing records...'}
-        </p>
-      )}
+          {loadingData && (
+            <p className="mt-4 text-xs text-[#5F5D57]">
+              {lang === 'hi' ? 'डेटा सिंक हो रहा है...' : 'Syncing records...'}
+            </p>
+          )}
 
       {/* OVERVIEW */}
       {tab === 'overview' && (
@@ -959,8 +992,8 @@ export const AdminDashboardPage: React.FC = () => {
                           return raw.length === 10 ? `91${raw}` : raw;
                         })()}?text=${encodeURIComponent(
                           lang === 'hi'
-                            ? `नमस्ते ${appt.customer_name}, BuildBridge से आपके प्रोजेक्ट पूछताछ (${appt.reference_number}) के संबंध में संपर्क किया जा रहा है। वर्तमान स्थिति: ${apptStatusDraft[appt.id] || appt.status}`
-                            : `Hi ${appt.customer_name}, reaching out from BuildBridge regarding your project enquiry (${appt.reference_number}). Status: ${apptStatusDraft[appt.id] || appt.status}`,
+                            ? `नमस्ते ${appt.customer_name}, M N CONSTRUCTION AND PAINT WORKS से आपके प्रोजेक्ट पूछताछ (${appt.reference_number}) के संबंध में संपर्क किया जा रहा है। वर्तमान स्थिति: ${apptStatusDraft[appt.id] || appt.status}`
+                            : `Hi ${appt.customer_name}, reaching out from M N CONSTRUCTION AND PAINT WORKS regarding your project enquiry (${appt.reference_number}). Status: ${apptStatusDraft[appt.id] || appt.status}`,
                         )}`}
                         target="_blank"
                         rel="noopener noreferrer"
@@ -1830,6 +1863,8 @@ export const AdminDashboardPage: React.FC = () => {
             </div>
           )}
         </div>
+      )}
+        </>
       )}
     </div>
   );

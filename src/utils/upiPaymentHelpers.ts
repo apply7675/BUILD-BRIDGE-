@@ -70,7 +70,7 @@ export function buildUpiUri(params: BuildUpiUriParams): string | null {
   const cleanAmount = Math.round((Number(params.amount) || 0) * 100) / 100;
   if (!Number.isFinite(cleanAmount) || cleanAmount <= 0) return null;
 
-  const payee = (params.payeeName || '').trim() || 'BuildBridge Business';
+  const payee = (params.payeeName || '').trim() || 'M N CONSTRUCTION AND PAINT WORKS';
   const noteParts = [params.note?.trim(), params.quoteNumber?.trim()]
     .filter(Boolean)
     .join(' - ');
@@ -232,7 +232,7 @@ export function formatWhatsAppQuotationMessage(params: {
   const lines: string[] = [
     `Namaste ${doc.clientName || 'Sir/Madam'},`,
     '',
-    `Please find the quotation details from *${doc.companyName || 'BuildBridge'}*:`,
+    `Please find the quotation details from *${doc.companyName || 'M N CONSTRUCTION AND PAINT WORKS'}*:`,
     `• Quotation No.: ${doc.quoteNumber || '—'}`,
     ...(doc.projectName ? [`• Project: ${doc.projectName}`] : []),
     `• Total Quotation Amount: ${formatAmount(grandTotal)}`,
@@ -257,7 +257,7 @@ export function formatWhatsAppQuotationMessage(params: {
 
   if (params.includePdfNote !== false) {
     lines.push('');
-    lines.push(`Note: Download the PDF from BuildBridge and attach it manually in this chat if not shared directly.`);
+    lines.push(`Note: Download the PDF from M N CONSTRUCTION AND PAINT WORKS and attach it manually in this chat if not shared directly.`);
   }
 
   if (siteUrl) {

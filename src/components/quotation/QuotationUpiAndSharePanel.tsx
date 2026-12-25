@@ -85,7 +85,7 @@ export const QuotationUpiAndSharePanel: React.FC<QuotationUpiAndSharePanelProps>
 
   const siteUrl =
     doc.companyWebsite?.trim() ||
-    (typeof window !== 'undefined' ? window.location.origin : 'https://buildbridge.in');
+    (typeof window !== 'undefined' ? window.location.origin : '');
 
   const waMessage = formatWhatsAppQuotationMessage({
     doc,
@@ -106,7 +106,7 @@ export const QuotationUpiAndSharePanel: React.FC<QuotationUpiAndSharePanelProps>
     : `https://wa.me/?text=${encodeURIComponent(waMessage)}`;
 
   const emailSubject = encodeURIComponent(
-    `${doc.docType} ${doc.quoteNumber || ''} — ${doc.companyName || 'BuildBridge'}`,
+    `${doc.docType} ${doc.quoteNumber || ''} — ${doc.companyName || 'M N CONSTRUCTION AND PAINT WORKS'}`,
   );
   const emailBody = encodeURIComponent(waMessage);
   const mailtoHref = `mailto:${encodeURIComponent(doc.clientEmail || '')}?subject=${emailSubject}&body=${emailBody}`;

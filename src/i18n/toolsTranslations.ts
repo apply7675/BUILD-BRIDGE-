@@ -52,7 +52,7 @@ export const TOOLS_TRANSLATIONS: Record<Language, ToolsTranslation> = {
   hi: {
     navLabel: 'फ्री टूल्स',
     hubKicker: 'निःशुल्क कार्य टूल्स · बिना API व बिना शुल्क',
-    hubTitle: 'BuildBridge प्रोफेशनल टूलकिट',
+    hubTitle: 'M N CONSTRUCTION AND PAINT WORKS प्रोफेशनल टूलकिट',
     hubSubtitle:
       'ग्राहकों, आर्किटेक्ट, इंजीनियर, बिल्डर, कॉन्ट्रैक्टर, इंटीरियर विशेषज्ञ और कारीगरों के लिए 7 ब्राउज़र-आधारित प्लानिंग और डॉक्यूमेंट टूल्स। सभी गणनाएँ आपके डिवाइस पर चलती हैं।',
     privacyNoticeTitle: 'ब्राउज़र डेटा और गोपनीयता सूचना',
@@ -211,7 +211,7 @@ export const TOOLS_TRANSLATIONS: Record<Language, ToolsTranslation> = {
   en: {
     navLabel: 'Free Tools',
     hubKicker: 'Free Work Tools · Zero Paid APIs',
-    hubTitle: 'BuildBridge Professional Toolkit',
+    hubTitle: 'M N CONSTRUCTION AND PAINT WORKS Professional Toolkit',
     hubSubtitle:
       '7 browser-based planning and document tools for customers, architects, engineers, builders, contractors, interior specialists, and skilled workers. Everything runs locally on your device.',
     privacyNoticeTitle: 'Browser Draft & Privacy Notice',
@@ -277,7 +277,7 @@ export const TOOLS_TRANSLATIONS: Record<Language, ToolsTranslation> = {
           'Verify the live preview sheet and use Print / Save PDF or Copy Text to share manually.',
         ],
         assumptions: [
-          'BuildBridge does not email or send quotations automatically—you download or copy and share them manually.',
+          'M N CONSTRUCTION AND PAINT WORKS does not email or send quotations automatically—you download or copy and share them manually.',
           'Browser Print -> Save as PDF produces a clean A4 document with zero paid PDF APIs.',
         ],
       },

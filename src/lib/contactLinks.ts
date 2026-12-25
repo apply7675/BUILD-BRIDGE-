@@ -10,7 +10,7 @@ import type {
   ProfessionalJoinRequestData,
 } from '../types';
 
-export function generateReferenceId(prefix = 'BB'): string {
+export function generateReferenceId(prefix = 'MN'): string {
   const now = new Date();
   const y = now.getFullYear();
   const m = String(now.getMonth() + 1).padStart(2, '0');
@@ -83,7 +83,7 @@ export function buildAppointmentWhatsAppUrl(
   const lines =
     lang === 'hi'
       ? [
-          `नमस्ते BuildBridge, प्रोजेक्ट पूछताछ (${data.referenceNumber}):`,
+          `नमस्ते M N CONSTRUCTION AND PAINT WORKS, प्रोजेक्ट पूछताछ (${data.referenceNumber}):`,
           addLine('नाम', data.customerName),
           addLine('फ़ोन/WhatsApp', data.whatsappNumber || data.phone),
           addLine('ईमेल', data.email),
@@ -103,7 +103,7 @@ export function buildAppointmentWhatsAppUrl(
           addLine('विशेष नोट', data.specialNotes),
         ]
       : [
-          `Hi BuildBridge, Project Enquiry (${data.referenceNumber}):`,
+          `Hello M N CONSTRUCTION AND PAINT WORKS, Project Enquiry (${data.referenceNumber}):`,
           addLine('Name', data.customerName),
           addLine('Phone/WhatsApp', data.whatsappNumber || data.phone),
           addLine('Email', data.email),
@@ -138,8 +138,8 @@ export function buildAppointmentMailtoUrl(
 
   const subject =
     lang === 'hi'
-      ? `BuildBridge अपॉइंटमेंट अनुरोध ${data.referenceNumber} — ${data.city}`
-      : `BuildBridge Appointment Request ${data.referenceNumber} — ${data.city}`;
+      ? `M N CONSTRUCTION AND PAINT WORKS अपॉइंटमेंट अनुरोध ${data.referenceNumber} — ${data.city}`
+      : `M N CONSTRUCTION AND PAINT WORKS Appointment Request ${data.referenceNumber} — ${data.city}`;
 
   const lines =
     lang === 'hi'
@@ -233,7 +233,7 @@ export function buildJoinProfessionalWhatsAppUrl(
   const text =
     lang === 'hi'
       ? [
-          `नमस्ते BuildBridge, प्रोफेशनल के रूप में जुड़ने का अनुरोध (${data.referenceNumber}):`,
+          `नमस्ते M N CONSTRUCTION AND PAINT WORKS, प्रोफेशनल के रूप में जुड़ने का अनुरोध (${data.referenceNumber}):`,
           `नाम: ${data.fullName}${data.businessName ? ` (${data.businessName})` : ''}`,
           `भूमिका: ${roleLabel}`,
           `शहर व क्षेत्र: ${data.city}${data.serviceAreas ? ` | ${data.serviceAreas}` : ''}`,
@@ -244,7 +244,7 @@ export function buildJoinProfessionalWhatsAppUrl(
           .filter(Boolean)
           .join('\n')
       : [
-          `Hi BuildBridge, Join as a Professional Request (${data.referenceNumber}):`,
+          `Hi M N CONSTRUCTION AND PAINT WORKS, Join as a Professional Request (${data.referenceNumber}):`,
           `Name: ${data.fullName}${data.businessName ? ` (${data.businessName})` : ''}`,
           `Role: ${roleLabel}`,
           `Base City / Areas: ${data.city}${data.serviceAreas ? ` | ${data.serviceAreas}` : ''}`,
@@ -268,8 +268,8 @@ export function buildJoinProfessionalMailtoUrl(
   const roleLabel = roleObj ? roleObj[lang] : data.role;
   const subject =
     lang === 'hi'
-      ? `BuildBridge प्रोफेशनल जॉइनिंग अनुरोध ${data.referenceNumber} — ${roleLabel}`
-      : `BuildBridge Professional Join Request ${data.referenceNumber} — ${roleLabel}`;
+      ? `M N CONSTRUCTION AND PAINT WORKS प्रोफेशनल जॉइनिंग अनुरोध ${data.referenceNumber} — ${roleLabel}`
+      : `M N CONSTRUCTION AND PAINT WORKS Professional Join Request ${data.referenceNumber} — ${roleLabel}`;
 
   const body =
     lang === 'hi'
@@ -322,8 +322,8 @@ export function buildContactWhatsAppUrl(params: {
   const shortMsg = params.message.trim().slice(0, 180);
   const text =
     params.lang === 'hi'
-      ? `नमस्ते BuildBridge,\nनाम: ${params.name}\nविषय: ${params.subject}\nसंदेश: ${shortMsg}`
-      : `Hi BuildBridge,\nName: ${params.name}\nSubject: ${params.subject}\nMessage: ${shortMsg}`;
+      ? `नमस्ते M N CONSTRUCTION AND PAINT WORKS,\nनाम: ${params.name}\nविषय: ${params.subject}\nसंदेश: ${shortMsg}`
+      : `Hello M N CONSTRUCTION AND PAINT WORKS,\nName: ${params.name}\nSubject: ${params.subject}\nMessage: ${shortMsg}`;
   return `https://wa.me/${digits}?text=${encodeURIComponent(text)}`;
 }
 

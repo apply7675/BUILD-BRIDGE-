@@ -258,7 +258,7 @@ export const AUTH_ADMIN_TRANSLATIONS: Record<Language, AuthAdminTranslations> = 
         'Supabase Auth और Row Level Security कॉन्फ़िगर किए बिना एडमिन पैनल नहीं खोला जा सकता। हम बिना वास्तविक डेटाबेस सुरक्षा के नकली एडमिन एक्सेस नहीं दिखाते। सेटअप के लिए README देखें।',
     },
     authPage: {
-      title: 'BuildBridge खाता — साइन इन या नया पंजीकरण',
+      title: 'M N CONSTRUCTION AND PAINT WORKS खाता — साइन इन या नया पंजीकरण',
       subtitle:
         'ग्राहक, आर्किटेक्ट, इंजीनियर, कॉन्ट्रैक्टर, बिल्डर, पेंटर, पॉलिश, वुडवर्क, फर्नीचर, इंटीरियर और लाइटिंग विशेषज्ञ यहाँ अपना सुरक्षित खाता बना सकते हैं।',
       tabs: {
@@ -281,7 +281,7 @@ export const AUTH_ADMIN_TRANSLATIONS: Record<Language, AuthAdminTranslations> = 
         languagesSpoken: 'बोली जाने वाली भाषाएँ',
         bio: 'संक्षिप्त परिचय व कार्य शैली',
         publishDirectoryOptIn:
-          'मैं अपनी प्रोफ़ाइल को सार्वजनिक BuildBridge प्रोफेशनल्स निर्देशिका में प्रकाशित करने की सहमति देता/देती हूँ। (चुने बिना प्रोफ़ाइल छिपी रहेगी)',
+          'मैं अपनी प्रोफ़ाइल को सार्वजनिक M N CONSTRUCTION AND PAINT WORKS प्रोफेशनल्स निर्देशिका में प्रकाशित करने की सहमति देता/देती हूँ। (चुने बिना प्रोफ़ाइल छिपी रहेगी)',
         showPhonePublicOptIn:
           'प्रकाशन के बाद मेरा फ़ोन/WhatsApp नंबर सार्वजनिक प्रोफ़ाइल पर दिखाएँ (वैकल्पिक)',
         showEmailPublicOptIn:
@@ -409,7 +409,7 @@ export const AUTH_ADMIN_TRANSLATIONS: Record<Language, AuthAdminTranslations> = 
       signOutBtn: 'साइन आउट करें',
     },
     admin: {
-      title: 'BuildBridge सुरक्षित एडमिन पैनल',
+      title: 'M N CONSTRUCTION AND PAINT WORKS सुरक्षित एडमिन पैनल',
       subtitle:
         'केवल सत्यापित एडमिन ईमेल (applygov9@gmail.com और mnabi98217@gmail.com) द्वारा नियंत्रित। सभी परिवर्तन ऑडिट लॉग में दर्ज होते हैं।',
       accessDeniedTitle: 'एडमिन अनुमति अस्वीकृत (Access Denied)',
@@ -517,7 +517,7 @@ export const AUTH_ADMIN_TRANSLATIONS: Record<Language, AuthAdminTranslations> = 
         'The admin panel cannot be unlocked without live Supabase Authentication and Row Level Security. We never simulate fake admin protection without a real database. Follow the README guide to configure Supabase.',
     },
     authPage: {
-      title: 'BuildBridge Account — Sign In or Register',
+      title: 'M N CONSTRUCTION AND PAINT WORKS Account — Sign In or Register',
       subtitle:
         'Customers, architects, engineers, contractors, builders, painters, polishers, woodwork, furniture, interior, and lighting professionals can create an account below.',
       tabs: {
@@ -540,7 +540,7 @@ export const AUTH_ADMIN_TRANSLATIONS: Record<Language, AuthAdminTranslations> = 
         languagesSpoken: 'Languages Spoken',
         bio: 'Short Biography & Work Approach',
         publishDirectoryOptIn:
-          'I agree to publish my profile in the public BuildBridge Professionals Directory. (Remains hidden unless checked)',
+          'I agree to publish my profile in the public M N CONSTRUCTION AND PAINT WORKS Professionals Directory. (Remains hidden unless checked)',
         showPhonePublicOptIn:
           'Show my phone/WhatsApp link publicly once published (optional)',
         showEmailPublicOptIn:
@@ -669,7 +669,7 @@ export const AUTH_ADMIN_TRANSLATIONS: Record<Language, AuthAdminTranslations> = 
       signOutBtn: 'Sign Out',
     },
     admin: {
-      title: 'BuildBridge Private Admin Panel',
+      title: 'M N CONSTRUCTION AND PAINT WORKS Private Admin Panel',
       subtitle:
         'Restricted strictly to verified administrator accounts (applygov9@gmail.com and mnabi98217@gmail.com). Important actions are audit logged.',
       accessDeniedTitle: 'Administrator Access Required',

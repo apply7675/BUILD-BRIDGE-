@@ -126,7 +126,7 @@ export const DesignBoardTool: React.FC = () => {
 
     ctx.fillStyle = '#5F5D57';
     ctx.font = '14px sans-serif';
-    ctx.fillText('BuildBridge Design Board (Local Device Photos Only)', pad, 82);
+    ctx.fillText('M N CONSTRUCTION AND PAINT WORKS Design Board (Local Device Photos Only)', pad, 82);
 
     // Draw color swatches row
     swatches.slice(0, 6).forEach((sw, i) => {
@@ -199,7 +199,7 @@ export const DesignBoardTool: React.FC = () => {
     }
 
     canvas.toBlob((blob) => {
-      if (blob) downloadBlob(blob, 'buildbridge-design-board.png');
+      if (blob) downloadBlob(blob, 'mn-construction-design-board.png');
     }, 'image/png');
   };
 

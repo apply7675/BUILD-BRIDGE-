@@ -610,7 +610,7 @@ export function formatEstimateShareText(
   });
 
   const lines = [
-    lang === 'hi' ? '*BuildBridge — प्रारंभिक खर्च अनुमान*' : '*BuildBridge — Preliminary Cost Estimate*',
+    lang === 'hi' ? '*M N CONSTRUCTION AND PAINT WORKS — प्रारंभिक खर्च अनुमान*' : '*M N CONSTRUCTION AND PAINT WORKS — Preliminary Cost Estimate*',
     est.title ? `${lang === 'hi' ? 'प्रोजेक्ट' : 'Project'}: ${est.title}` : '',
     est.customerName ? `${lang === 'hi' ? 'नाम' : 'Customer'}: ${est.customerName}` : '',
     est.location ? `${lang === 'hi' ? 'स्थान' : 'Location'}: ${est.location}` : '',

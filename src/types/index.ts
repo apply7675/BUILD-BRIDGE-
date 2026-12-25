@@ -58,6 +58,9 @@ export type ServiceId =
   | 'interiors'
   | 'exterior_design'
   | 'painting'
+  | 'exterior_painting'
+  | 'commercial_painting'
+  | 'residential_office_painting'
   | 'wall_finishing'
   | 'polishing'
   | 'waterproofing'
@@ -178,6 +181,8 @@ export interface PortfolioWorkItem {
   materialsNote: LocalizedText;
   photos: PortfolioPhoto[];
   isTemplateEntry: boolean;
+  /** True when the photo is an illustrative reference rather than owner-verified completed work */
+  isIllustrativeReference?: boolean;
 }
 
 export interface ProfessionalListing {
@@ -226,6 +231,12 @@ export interface DbAppointmentRecord {
   status: AppointmentStatus;
   is_archived: boolean;
   admin_notes: string;
+  customer_consent?: boolean;
+  consent_recorded_at?: string | null;
+  follow_up_status?: 'pending' | 'called' | 'whatsapp_sent' | 'site_visit_pending' | 'done';
+  quotation_status?: 'not_started' | 'draft' | 'sent' | 'approved' | 'declined';
+  owner_work_photos?: string[];
+  record_kind?: 'enquiry' | 'job';
   created_at: string;
   updated_at: string;
 }
@@ -273,8 +284,14 @@ export interface SiteSettingsRecord {
   logo_url: string;
   icon_url: string;
   whatsapp_digits: string;
+  business_phone?: string;
   owner_email: string;
   instagram_url: string;
+  facebook_url?: string;
+  business_address?: string;
+  service_areas?: string;
+  legal_document_firm?: string;
+  legal_document_proprietor?: string;
   footer_tagline_hi: string;
   footer_tagline_en: string;
   public_notice_hi: string;

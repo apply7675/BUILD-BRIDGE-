@@ -5,35 +5,90 @@ import type {
   UserType,
 } from '../types';
 
-export const SITE_CONTACT = {
-  brandName: 'BuildBridge',
-  ownerEmail: 'mnabi98217@gmail.com',
-  // Centralized official BuildBridge WhatsApp number (+91 98217 42695)
-  whatsappDigits: '919821742695',
-  whatsappDisplay: '+91 98217 42695',
+/**
+ * Centralized brand and contact configuration.
+ * Note: "M N CONSTRUCTION AND PAINT WORKS" is the customer-facing brand name.
+ * Legal billing/tender identity is kept separate and configurable below.
+ */
+export const BUSINESS_NAME = 'M N CONSTRUCTION AND PAINT WORKS';
+export const BUSINESS_SHORT_NAME = 'M N CONSTRUCTION';
+export const BUSINESS_TAGLINE = 'Quality Work. Trusted Craftsmanship.';
+export const BUSINESS_TAGLINE_HI = 'गुणवत्तापूर्ण कार्य। विश्वसनीय कारीगरी।';
+
+// Separate legal/document identity (editable; do not mix with unverified claims)
+export const LEGAL_DOCUMENT_IDENTITY = {
+  firmName: 'MOHD NAVI PAINTS WORKS',
+  proprietor: 'MOHD NAVI',
+  noteHi:
+    'बिल, कोटेशन और आधिकारिक दस्तावेज़ों पर कानूनी फर्म का नाम "MOHD NAVI PAINTS WORKS" (प्रोप्राइटर: MOHD NAVI) अलग से उपयोग किया जा सकता है। "M N CONSTRUCTION AND PAINT WORKS" ग्राहक-संपर्क ब्रांड नाम है।',
+  noteEn:
+    '"M N CONSTRUCTION AND PAINT WORKS" is the customer-facing brand name. Official billing/document identity can be kept separately as "MOHD NAVI PAINTS WORKS" (Proprietor: MOHD NAVI) unless updated with verified registration records.',
+} as const;
+
+// Configurable contact numbers & location (existing owner-confirmed defaults; editable in Admin settings)
+export const BUSINESS_WHATSAPP_NUMBER = '919821742695';
+export const BUSINESS_PHONE_NUMBER = '+919821742695';
+export const BUSINESS_PHONE_DISPLAY = '+91 98217 42695';
+export const BUSINESS_EMAIL = 'mnabi98217@gmail.com';
+export const BUSINESS_ADDRESS =
+  'Azad Nagar, Pakbara, Moradabad, Uttar Pradesh 244102, India';
+export const BUSINESS_ADDRESS_HI =
+  'आज़ाद नगर, पाकबड़ा, मुरादाबाद, उत्तर प्रदेश 244102, भारत';
+export const BUSINESS_SERVICE_AREA =
+  'Moradabad, Pakbara, Amroha, Rampur & nearby areas (Uttar Pradesh)';
+export const BUSINESS_SERVICE_AREA_HI =
+  'मुरादाबाद, पाकबड़ा, अमरोहा, रामपुर एवं आसपास के क्षेत्र (उत्तर प्रदेश)';
+export const BUSINESS_MAPS_URL = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
+  BUSINESS_ADDRESS,
+)}`;
+
+// Social links — keep unconfirmed URLs empty (never invent social profiles)
+export const SOCIAL_LINKS = {
+  facebookUrl: '',
   instagramUrl: 'https://www.instagram.com/mcontractactor/',
+  whatsappUrl: `https://wa.me/${BUSINESS_WHATSAPP_NUMBER}?text=${encodeURIComponent(
+    'Hello, I would like to enquire about services from M N CONSTRUCTION AND PAINT WORKS.',
+  )}`,
+} as const;
+
+export const SITE_CONTACT = {
+  brandName: BUSINESS_NAME,
+  brandShortName: BUSINESS_SHORT_NAME,
+  tagline: BUSINESS_TAGLINE,
+  taglineHi: BUSINESS_TAGLINE_HI,
+  ownerEmail: BUSINESS_EMAIL,
+  whatsappDigits: BUSINESS_WHATSAPP_NUMBER,
+  whatsappDisplay: BUSINESS_PHONE_DISPLAY,
+  phoneHref: `tel:${BUSINESS_PHONE_NUMBER}`,
+  addressEn: BUSINESS_ADDRESS,
+  addressHi: BUSINESS_ADDRESS_HI,
+  serviceAreaEn: BUSINESS_SERVICE_AREA,
+  serviceAreaHi: BUSINESS_SERVICE_AREA_HI,
+  mapsUrl: BUSINESS_MAPS_URL,
+  facebookUrl: SOCIAL_LINKS.facebookUrl,
+  instagramUrl: SOCIAL_LINKS.instagramUrl,
   whatsappPrefillDefaultHi:
-    'नमस्ते BuildBridge, मुझे अपने निर्माण या इंटीरियर प्रोजेक्ट के बारे में चर्चा करनी है।',
+    'Hello, I would like to enquire about services from M N CONSTRUCTION AND PAINT WORKS.',
   whatsappPrefillDefaultEn:
-    'Hi BuildBridge, I would like to discuss my construction or interior project.',
-  getWhatsAppSimpleHref(lang: 'hi' | 'en', customDigits?: string): string {
+    'Hello, I would like to enquire about services from M N CONSTRUCTION AND PAINT WORKS.',
+  getWhatsAppSimpleHref(_lang: 'hi' | 'en', customDigits?: string): string {
     const digits = (customDigits || this.whatsappDigits).replace(/[^\d]/g, '');
-    const msg =
-      lang === 'hi'
-        ? this.whatsappPrefillDefaultHi
-        : this.whatsappPrefillDefaultEn;
-    return `https://wa.me/${digits}?text=${encodeURIComponent(msg)}`;
+    return `https://wa.me/${digits}?text=${encodeURIComponent(this.whatsappPrefillDefaultEn)}`;
   },
   getWhatsAppCustomHref(message: string, customDigits?: string): string {
     const digits = (customDigits || this.whatsappDigits).replace(/[^\d]/g, '');
     return `https://wa.me/${digits}?text=${encodeURIComponent(message)}`;
   },
+  getTelHref(customPhone?: string): string {
+    const cleaned = (customPhone || BUSINESS_PHONE_NUMBER).replace(/[^\d+]/g, '');
+    return `tel:${cleaned || BUSINESS_PHONE_NUMBER}`;
+  },
   getMailtoSimpleHref(lang: 'hi' | 'en', customEmail?: string): string {
     const email = customEmail || this.ownerEmail;
     const subject =
       lang === 'hi'
-        ? 'निर्माण प्रोजेक्ट पूछताछ — BuildBridge'
-        : 'Construction Project Enquiry — BuildBridge';
+        ? `प्रोजेक्ट पूछताछ — ${BUSINESS_NAME}`
+        : `Project Enquiry — ${BUSINESS_NAME}`;
     return `mailto:${email}?subject=${encodeURIComponent(subject)}`;
   },
 } as const;
@@ -152,17 +207,38 @@ export const ALL_SERVICES: Array<{
   },
   {
     id: 'painting',
-    hi: 'पेंटिंग सेवाएँ',
-    en: 'Painting',
-    descHi: 'इंटीरियर इमल्शन, वेदरप्रूफ एक्सटीरियर कोटिंग और रिपेंटिंग कार्य।',
-    descEn: 'Interior emulsion, weatherproof exterior coatings, and full repainting.',
+    hi: 'इंटीरियर पेंटिंग',
+    en: 'Interior Painting',
+    descHi: 'कमरे की दीवारों व छत पर पुट्टी, प्राइमर, इमल्शन, ड्यूको और स्मूथ फिनिश पेंटिंग।',
+    descEn: 'Interior wall and ceiling painting with putty prep, primer, emulsion, and clean finishes.',
+  },
+  {
+    id: 'exterior_painting',
+    hi: 'एक्सटीरियर पेंटिंग',
+    en: 'Exterior Painting',
+    descHi: 'बाहरी दीवारों के लिए धूप-बारिश रोधी वेदर कोट, क्रैक-फिलिंग और टिकाऊ पेंटिंग।',
+    descEn: 'Weather-resistant exterior wall coatings, crack sealing, and long-lasting outdoor painting.',
+  },
+  {
+    id: 'commercial_painting',
+    hi: 'कमर्शियल व स्कूल पेंटिंग',
+    en: 'Commercial and School Painting',
+    descHi: 'स्कूल, कॉलेज, शोरूम, क्लिनिक और कमर्शियल भवनों की समयबद्ध पेंटिंग व रिपेंटिंग।',
+    descEn: 'Scheduled painting and repainting for schools, shops, showrooms, and commercial spaces.',
+  },
+  {
+    id: 'residential_office_painting',
+    hi: 'रेज़िडेंशियल व ऑफिस पेंटिंग',
+    en: 'Residential and Office Painting',
+    descHi: 'घर, फ्लैट, कोठी और ऑफिस कार्यस्थल के लिए स्वच्छ व व्यवस्थित पेंटिंग सेवाएँ।',
+    descEn: 'Clean, organized painting services for independent homes, flats, and office workspaces.',
   },
   {
     id: 'wall_finishing',
-    hi: 'वॉल फिनिशिंग व टेक्सचर',
-    en: 'Wall Finishing',
-    descHi: 'पुट्टी, लाइम प्लास्टर, टेक्सचर पेंट, विनियर व डेकोरेटिव वॉल पैनलिंग।',
-    descEn: 'Putty prep, lime plaster, mineral textures, veneer, and accent wall paneling.',
+    hi: 'वॉल टेक्सचर और डेकोरेटिव पेंटिंग',
+    en: 'Wall Texture and Decorative Painting',
+    descHi: 'पुट्टी, लाइमवॉश, रॉयल टेक्सचर, स्टेंसिल व डेकोरेटिव एक्सेंट वॉल पेंटिंग।',
+    descEn: 'Decorative wall textures, limewash, accent walls, and smooth putty surface finishing.',
   },
   {
     id: 'polishing',
@@ -263,6 +339,99 @@ export const ALL_SERVICES: Array<{
     descEn: 'Any specialized construction or interior requirement not listed above.',
   },
 ];
+
+/**
+ * Publicly advertised M N CONSTRUCTION AND PAINT WORKS services ONLY (10 core services).
+ * Strictly excludes structural engineering, architectural design, seismic analysis,
+ * RCC design, electrical contracting, or licensed technical work unless separately verified.
+ */
+export const VERIFIED_PUBLIC_SERVICES: Array<{
+  id: ServiceId;
+  hi: string;
+  en: string;
+  descHi: string;
+  descEn: string;
+}> = [
+  {
+    id: 'painting',
+    hi: 'इंटीरियर पेंटिंग',
+    en: 'Interior Painting',
+    descHi: 'घर व ऑफिस की भीतरी दीवारों व छत के लिए पुट्टी, प्राइमर, इमल्शन, रॉयल फिनिश और साफ़-सुथरा काम।',
+    descEn: 'House painting services in Moradabad — putty prep, primer, matte/silk emulsion, and neat ceiling & wall finishes.',
+  },
+  {
+    id: 'exterior_painting',
+    hi: 'एक्सटीरियर पेंटिंग',
+    en: 'Exterior Painting',
+    descHi: 'धूप, बारिश व नमी से बचाव के लिए वेदर-कोट एक्सटीरियर पेंट, दरार भराई और बाहरी ग्रिल/गेट पर इनेमल फिनिश।',
+    descEn: 'Durable weatherproof exterior painting, hairline crack filling, and enamel work for gates, frames, and balconies.',
+  },
+  {
+    id: 'wall_finishing',
+    hi: 'वॉल टेक्सचर और डेकोरेटिव पेंटिंग',
+    en: 'Wall Texture and Decorative Painting',
+    descHi: 'टीवी व बेड की दीवारों पर आधुनिक टेक्सचर, लाइमवॉश, मैटेलिक इफ़ेक्ट और स्मूथ पुट्टी फिनिशिंग।',
+    descEn: 'Feature accent walls with mineral textures, limewash, decorative finishes, and smooth wall putty preparation.',
+  },
+  {
+    id: 'waterproofing',
+    hi: 'वाटरप्रूफिंग और सरफ़ेस ट्रीटमेंट',
+    en: 'Waterproofing and Surface Treatment',
+    descHi: 'पेंटिंग से पहले सीलन रोकथाम, डैम्प-प्रूफ प्राइमर, छत की कोटिंग और दीवार की सतह का उपचार।',
+    descEn: 'Surface treatment against wall dampness, seepage patches, terrace coating prep, and crack sealing prior to painting.',
+  },
+  {
+    id: 'furniture',
+    hi: 'फर्नीचर वर्क (ड्यूको, PU व पॉलिश सहित)',
+    en: 'Furniture Work',
+    descHi: 'नाप के अनुसार बेड, वार्डरोब, डेस्क व कैबिनेट निर्माण — साथ में ड्यूको (Duco), PU और वुड पॉलिश फिनिशिंग।',
+    descEn: 'Custom beds, desks, wardrobes, and cabinets crafted to room size, including Duco, PU, and wood polish finishes.',
+  },
+  {
+    id: 'woodwork',
+    hi: 'कारपेंटरी और फर्नीचर मरम्मत',
+    en: 'Carpentry and Furniture Repair',
+    descHi: 'दरवाज़ों, चौखट, अलमारी, कब्ज़े, लॉक, दराज़ चैनल व पुराने लकड़ी के फर्नीचर की मरम्मत और रिपॉलिश।',
+    descEn: 'Practical carpentry, door alignment, hinge/lock replacement, drawer channel fixes, and wood furniture repair.',
+  },
+  {
+    id: 'renovation',
+    hi: 'रेनोवेशन और मरम्मत (नॉन-स्ट्रक्चरल)',
+    en: 'Renovation and Repair',
+    descHi: 'मौजूदा कमरों का नवीनीकरण, प्लास्टर टच-अप, सतह सुधार और बिना स्ट्रक्चरल बदलाव के आधुनिक अपग्रेड।',
+    descEn: 'Non-structural renovation services — plaster touch-ups, surface leveling, repaint/repolish refreshes, and room upgrades.',
+  },
+  {
+    id: 'maintenance',
+    hi: 'बिल्डिंग मेंटेनेंस',
+    en: 'Building Maintenance',
+    descHi: 'आवासीय व कमर्शियल परिसरों में टच-अप पेंट, दरवाज़ा/फर्नीचर फिटिंग सुधार और नियमित रखरखाव सेवाएँ।',
+    descEn: 'Routine building maintenance, touch-up painting, hardware adjustments, damp-spot repair, and upkeep support.',
+  },
+  {
+    id: 'commercial_painting',
+    hi: 'कमर्शियल और स्कूल पेंटिंग',
+    en: 'Commercial and School Painting',
+    descHi: 'स्कूल, कॉलेज, दुकान, शोरूम और संस्थानों में बड़े स्तर का व्यवस्थित व समयबद्ध पेंटिंग कार्य।',
+    descEn: 'Commercial painting contractor for schools, institutions, showrooms, shops, and retail properties with planned schedules.',
+  },
+  {
+    id: 'residential_office_painting',
+    hi: 'रेज़िडेंशियल और ऑफिस पेंटिंग',
+    en: 'Residential and Office Painting',
+    descHi: 'नए या पुराने घर, अपार्टमेंट, कोठी व ऑफिस कार्यस्थलों की स्वच्छ और कम व्यवधान वाली पेंटिंग।',
+    descEn: 'Residential and office painting services delivered cleanly with covered floors, dust control, and transparent quotations.',
+  },
+];
+
+export const VERIFIED_SERVICE_ID_SET = new Set<ServiceId>(
+  VERIFIED_PUBLIC_SERVICES.map((s) => s.id),
+);
+
+export const NON_OFFERED_TECHNICAL_NOTICE = {
+  hi: 'स्पष्ट सूचना: M N CONSTRUCTION AND PAINT WORKS वर्तमान में स्ट्रक्चरल इंजीनियरिंग, आर्किटेक्चरल डिज़ाइन, भूकंपीय विश्लेषण (seismic analysis), RCC डिज़ाइन, इलेक्ट्रिकल कॉन्ट्रैक्टिंग या किसी लाइसेंसधारी तकनीकी सेवा का विज्ञापन नहीं करता, जब तक योग्य प्रमाणित विशेषज्ञ और वैध दस्तावेज़ उपलब्ध न हों।',
+  en: 'Transparency notice: M N CONSTRUCTION AND PAINT WORKS does not currently advertise or offer structural engineering, architectural design, seismic analysis, RCC design, electrical contracting, or licensed technical services unless separately verified with qualified credentials.',
+};
 
 export const PORTFOLIO_CATEGORY_LIST: Array<{
   id: PortfolioCategory;
@@ -400,48 +569,48 @@ export const UPLOAD_PREVIEW_LIMITS = {
 
 export const WHATSAPP_BUSINESS_GUIDE = {
   greeting: {
-    hi: 'नमस्ते! BuildBridge में आपका स्वागत है। कृपया अपना शहर, आवश्यक सेवा, अनुमानित क्षेत्रफल (sq ft) और साइट विज़िट की पसंदीदा तारीख साझा करें। हमारी टीम समीक्षा के बाद जल्द संपर्क करेगी।',
-    en: 'Welcome to BuildBridge! Please share your city, service required, approx. area (sq ft), and preferred site-visit date. Our team will review and get back to you manually.',
+    hi: 'नमस्ते! M N CONSTRUCTION AND PAINT WORKS में आपका स्वागत है। कृपया अपना शहर/क्षेत्र, आवश्यक सेवा, अनुमानित क्षेत्रफल (sq ft) और साइट विज़िट की पसंदीदा तारीख साझा करें।',
+    en: 'Welcome to M N CONSTRUCTION AND PAINT WORKS! Please share your location, service required, approx. area (sq ft), and preferred site-visit date. Our team will respond personally.',
   },
   away: {
-    hi: 'धन्यवाद! अभी हमारे कार्य-समय से बाहर है। आपका संदेश हमें मिल गया है — हम अगले कार्य दिवस सुबह 10:00 AM से जवाब देंगे।',
-    en: 'Thank you for reaching BuildBridge! We are currently outside working hours and will reply manually from 10:00 AM on the next business day.',
+    hi: 'धन्यवाद! अभी हमारे कार्य-समय से बाहर है। आपका संदेश मिल गया है — हम अगले कार्य दिवस सुबह संपर्क करेंगे।',
+    en: 'Thank you for contacting M N CONSTRUCTION AND PAINT WORKS! We are currently outside working hours and will reply on the next business day.',
   },
   quickReplies: [
     {
       shortcut: '/welcome',
       titleHi: 'स्वागत संदेश',
       titleEn: 'Welcome Reply',
-      hi: 'नमस्ते! BuildBridge से जुड़ने के लिए धन्यवाद। कृपया अपनी प्रोजेक्ट लोकेशन, बजट दायरा और कार्य का संक्षिप्त विवरण भेजें।',
-      en: 'Hello! Thank you for contacting BuildBridge. Please share your project location, budget range, and a brief scope summary.',
+      hi: 'नमस्ते! M N CONSTRUCTION AND PAINT WORKS से जुड़ने के लिए धन्यवाद। कृपया अपनी लोकेशन, कार्य विवरण और बजट दायरा भेजें।',
+      en: 'Hello! Thank you for contacting M N CONSTRUCTION AND PAINT WORKS. Please share your project location, work scope, and preferred timeline.',
     },
     {
       shortcut: '/sitevisit',
       titleHi: 'साइट विज़िट पुष्टि',
       titleEn: 'Site Visit Confirmation',
-      hi: 'आपके साइट विज़िट अनुरोध की समीक्षा की जा रही है। कृपया पूरा साइट पता / Google Maps लिंक और साइट पर उपलब्ध संपर्क व्यक्ति का नाम साझा करें।',
+      hi: 'आपके साइट विज़िट अनुरोध की समीक्षा की जा रही है। कृपया पूरा साइट पता / Google Maps लिंक और संपर्क व्यक्ति का नाम साझा करें।',
       en: 'Your site visit request is under review. Please confirm the full site address / Google Maps link and the on-site contact name.',
     },
     {
       shortcut: '/quote',
       titleHi: 'कोटेशन प्रक्रिया',
       titleEn: 'Quotation Process',
-      hi: 'सटीक कोटेशन तैयार करने के लिए हमें कमरे/फ्लोर का माप, सामग्री की प्राथमिकता (स्टैंडर्ड/प्रीमियम) और कार्यस्थल की फ़ोटो चाहिए।',
-      en: 'To prepare an accurate quotation, please share room/floor dimensions, material grade preference, and current site photos.',
+      hi: 'सटीक कोटेशन तैयार करने के लिए हमें कमरे/दीवार का माप, सामग्री की प्राथमिकता (पेंट/ड्यूको/PU/पॉलिश) और कार्यस्थल की फ़ोटो चाहिए।',
+      en: 'To prepare an accurate quotation, please share room/wall dimensions, material grade preference, and current site photos.',
     },
     {
       shortcut: '/documents',
       titleHi: 'फ़ोटो और ड्रॉइंग मांगें',
       titleEn: 'Request Photos & Drawings',
-      hi: 'कृपया मौजूदा साइट/कमरे की स्पष्ट फ़ोटो, फ़्लोर प्लान (यदि हो) या किसी रेफ़रंस डिज़ाइन की तस्वीर इसी चैट में संलग्न (attach) करें।',
-      en: 'Please attach clear photos of your current site/rooms, floor plan (if available), or reference designs right here in this chat.',
+      hi: 'कृपया मौजूदा साइट/कमरे की स्पष्ट फ़ोटो या किसी रेफ़रंस डिज़ाइन की तस्वीर इसी चैट में संलग्न (attach) करें।',
+      en: 'Please attach clear photos of your current site/rooms or reference designs right here in this chat.',
     },
     {
       shortcut: '/followup',
       titleHi: 'फ़ॉलो-अप संदेश',
       titleEn: 'Gentle Follow-Up',
-      hi: 'नमस्ते! आपके BuildBridge प्रोजेक्ट अनुरोध के संदर्भ में पूछना था कि क्या आपने भेजी गई जानकारी देख ली है? किसी भी सवाल के लिए यहीं उत्तर दें।',
-      en: 'Hello! Checking in regarding your BuildBridge enquiry — please let us know if you had a chance to review the details or would like to schedule a call.',
+      hi: 'नमस्ते! आपके M N CONSTRUCTION AND PAINT WORKS प्रोजेक्ट अनुरोध के संदर्भ में पूछना था कि क्या आपने भेजी गई जानकारी देख ली है?',
+      en: 'Hello! Checking in regarding your M N CONSTRUCTION AND PAINT WORKS enquiry — please let us know if you would like to schedule a call or site visit.',
     },
   ],
 };

@@ -523,7 +523,7 @@ export const CostEstimatorTool: React.FC = () => {
       ['Tax', totals.taxAmount],
       ['Grand Total (INR)', totals.grandTotal],
     ];
-    downloadCsv(rows, `buildbridge-estimate-${activeEst.id}.csv`);
+    downloadCsv(rows, `mn-construction-estimate-${activeEst.id}.csv`);
   };
 
   const handleImportJson = async (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -1384,7 +1384,7 @@ export const CostEstimatorTool: React.FC = () => {
               </button>
               <button
                 type="button"
-                onClick={() => downloadJson(activeEst, `buildbridge-estimate-${activeEst.id}.json`)}
+                onClick={() => downloadJson(activeEst, `mn-construction-estimate-${activeEst.id}.json`)}
                 className="inline-flex min-h-[34px] items-center gap-1 rounded-lg border border-[#D8D3C8] bg-white px-2.5 py-1 text-xs font-semibold"
               >
                 <Download className="h-3.5 w-3.5" />

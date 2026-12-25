@@ -49,8 +49,8 @@ export const ServiceDetailModal: React.FC<ServiceDetailModalProps> = ({
   const visual = getServiceVisual(service.id);
   const waMessage =
     lang === 'hi'
-      ? `नमस्ते BuildBridge, मुझे "${service.hi} (${service.en})" सेवा के बारे में जानकारी और साइट विज़िट की बात करनी है।`
-      : `Hi BuildBridge, I would like to enquire about "${service.en} (${service.hi})" service and discuss a site visit.`;
+      ? `नमस्ते M N CONSTRUCTION AND PAINT WORKS, मुझे "${service.hi} (${service.en})" सेवा के बारे में जानकारी और साइट विज़िट की बात करनी है।`
+      : `Hi M N CONSTRUCTION AND PAINT WORKS, I would like to enquire about "${service.en} (${service.hi})" service and discuss a site visit.`;
   const waHref = SITE_CONTACT.getWhatsAppCustomHref(waMessage, whatsappDigits);
   const includesList = lang === 'hi' ? visual.includesHi : visual.includesEn;
 

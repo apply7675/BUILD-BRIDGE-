@@ -279,7 +279,7 @@ export const SAMPLE_QUOTATIONS: QuotationDocument[] = [
     buildingOrFloor: 'Master & Guest Bedrooms',
     areaLabel: 'Approx. 280 sq ft elevation',
     projectDuration: '45 Working Days (illustrative)',
-    preparedBy: 'BuildBridge Sample',
+    preparedBy: 'M N Sample',
     sections: [
       {
         id: 'sec-wood',
@@ -355,7 +355,7 @@ export const SAMPLE_QUOTATIONS: QuotationDocument[] = [
     buildingOrFloor: '2nd Floor Residence',
     areaLabel: 'Approx. 1,450 sq ft',
     projectDuration: '60 Working Days (illustrative)',
-    preparedBy: 'BuildBridge Sample',
+    preparedBy: 'M N Sample',
     sections: [
       {
         id: 'sec-reno',
@@ -431,7 +431,7 @@ export const SAMPLE_QUOTATIONS: QuotationDocument[] = [
     buildingOrFloor: 'Ground Floor',
     areaLabel: '1,200 sq ft',
     projectDuration: '18 Days (illustrative)',
-    preparedBy: 'BuildBridge Sample',
+    preparedBy: 'M N Sample',
     sections: [
       {
         id: 'sec-floor',
@@ -504,7 +504,7 @@ export const SAMPLE_QUOTATIONS: QuotationDocument[] = [
     buildingOrFloor: 'Block A',
     areaLabel: '1,500 sq ft',
     projectDuration: '30 Days',
-    preparedBy: 'BuildBridge Sample',
+    preparedBy: 'M N Sample',
     sections: [
       {
         id: 'sec-pi',
@@ -549,7 +549,7 @@ export const SAMPLE_QUOTATIONS: QuotationDocument[] = [
     showSummaryPage: false,
     includePageNumbers: true,
     pageMarginMm: 14,
-    companyName: 'Your BuildBridge Partner (DEMO)',
+    companyName: 'Your M N CONSTRUCTION AND PAINT WORKS (DEMO)',
     proprietorName: 'Authorised Representative',
     companyAddress: 'Lucknow, Uttar Pradesh',
     companyPhone: '+91 98217 42695',
@@ -577,7 +577,7 @@ export const SAMPLE_QUOTATIONS: QuotationDocument[] = [
     buildingOrFloor: 'Main Floor',
     areaLabel: '2,000 sq ft',
     projectDuration: '20 Days',
-    preparedBy: 'BuildBridge Sample',
+    preparedBy: 'M N Sample',
     sections: [
       {
         id: 'sec-wo',

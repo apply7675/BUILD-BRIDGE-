@@ -1,6 +1,12 @@
 import React, { useMemo, useState } from 'react';
 import { ArrowRight, MessageCircle } from 'lucide-react';
-import { ALL_SERVICES, SITE_CONTACT } from '../config/siteConfig';
+import {
+  BUSINESS_NAME,
+  NON_OFFERED_TECHNICAL_NOTICE,
+  SITE_CONTACT,
+  VERIFIED_PUBLIC_SERVICES,
+  VERIFIED_SERVICE_ID_SET,
+} from '../config/siteConfig';
 import { useApp } from '../context/AppContext';
 import {
   getServiceVisual,
@@ -14,10 +20,14 @@ export const ServicesPage: React.FC = () => {
   const [activeGroup, setActiveGroup] = useState<ServiceGroupId>('all');
   const [selectedService, setSelectedService] = useState<ServiceItemShape | null>(null);
 
-  const servicesList =
-    siteSettings?.services_overrides && siteSettings.services_overrides.length > 0
-      ? siteSettings.services_overrides
-      : ALL_SERVICES;
+  const servicesList = useMemo(() => {
+    const overrides = siteSettings?.services_overrides;
+    if (overrides && overrides.length > 0) {
+      const filtered = overrides.filter((s) => VERIFIED_SERVICE_ID_SET.has(s.id));
+      if (filtered.length > 0) return filtered;
+    }
+    return VERIFIED_PUBLIC_SERVICES;
+  }, [siteSettings?.services_overrides]);
   const waHref = SITE_CONTACT.getWhatsAppSimpleHref(lang, siteSettings?.whatsapp_digits);
 
   const filteredServices = useMemo(() => {
@@ -33,19 +43,19 @@ export const ServicesPage: React.FC = () => {
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
             <h1 className="font-display text-3xl font-bold tracking-tight text-[#202522]">
-              {t.servicesPage.title}
+              {lang === 'hi' ? 'हमारी 10 सत्यापित सेवाएँ' : 'Our 10 Verified Services'}
             </h1>
             <p className="mt-2 max-w-2xl text-sm text-[#707873]">
               {lang === 'hi'
-                ? 'किसी भी सेवा की फ़ोटो पर क्लिक करके सरल हिंदी-अंग्रेज़ी में देखें कि उसमें क्या-क्या काम होता है, या सीधे WhatsApp पर पूछें।'
-                : 'Tap any service photo to see clearly in Hindi and English what work is included, or chat directly on WhatsApp.'}
+                ? 'मुरादाबाद में हाउस पेंटिंग, कमर्शियल व स्कूल पेंटिंग, वॉल टेक्सचर, वाटरप्रूफिंग, फर्नीचर (ड्यूको/PU/पॉलिश), कारपेंटरी, नॉन-स्ट्रक्चरल रेनोवेशन और बिल्डिंग मेंटेनेंस।'
+                : 'Painting contractor in Moradabad — house painting, commercial & school painting, wall texture, waterproofing, furniture & carpentry (with Duco/PU/wood polish), renovation, and building maintenance.'}
             </p>
           </div>
           <a
             href={waHref}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex min-h-[42px] items-center gap-2 rounded-lg bg-[#0B3D2E] px-4 py-2 text-xs font-semibold text-[#F8F7F2] hover:bg-[#072B20] whitespace-nowrap"
+            className="inline-flex min-h-[44px] items-center gap-2 rounded-lg bg-[#0B3D2E] px-4 py-2 text-xs font-semibold text-[#F8F7F2] hover:bg-[#072B20] whitespace-nowrap"
           >
             <MessageCircle className="h-4 w-4 text-[#C99A35]" aria-hidden="true" />
             {lang === 'hi' ? 'WhatsApp पर पूछें' : 'Ask on WhatsApp'}
@@ -62,7 +72,7 @@ export const ServicesPage: React.FC = () => {
               key={group.id}
               type="button"
               onClick={() => setActiveGroup(group.id)}
-              className={`min-h-[40px] rounded-xl px-4 py-2 text-xs font-semibold transition-colors ${
+              className={`min-h-[42px] rounded-xl px-4 py-2 text-xs font-semibold transition-colors ${
                 isActive
                   ? 'bg-[#0B3D2E] text-[#F8F7F2]'
                   : 'border border-[#D8D3C8] bg-white text-[#202522] hover:bg-[#EDEAE2]'
@@ -74,17 +84,20 @@ export const ServicesPage: React.FC = () => {
         })}
       </div>
 
-      {/* Flexible Project Scope Notice */}
+      {/* Scope Transparency Notice */}
       <div className="mt-5 rounded-2xl border border-[#D8D3C8] bg-[#EDEAE2]/80 p-5">
         <h2 className="font-display text-base font-bold text-[#0B3D2E]">
           {lang === 'hi'
-            ? 'हर आकार के प्रोजेक्ट के लिए लचीला बजट विकल्प'
-            : 'Flexible Project Budgets — From Small Upgrades to Turnkey Builds'}
+            ? 'स्पष्ट कार्य-दायरा व ईमानदार जानकारी'
+            : 'Clear Service Scope & Honesty Policy'}
         </h2>
-        <p className="mt-1 max-w-3xl text-xs leading-relaxed text-[#707873]">
+        <p className="mt-1 max-w-3xl text-xs leading-relaxed text-[#202522]">
+          {NON_OFFERED_TECHNICAL_NOTICE[lang]}
+        </p>
+        <p className="mt-2 max-w-3xl text-xs leading-relaxed text-[#707873]">
           {lang === 'hi'
-            ? 'अब आप ₹1 लाख से कम की मरम्मत/पेंटिंग से लेकर ₹5 करोड़ से अधिक के आवासीय व कमर्शियल निर्माण तक किसी भी बजट दायरे में पूछताछ कर सकते हैं। अंतिम लागत और कार्य-दायरा साइट समीक्षा व कोटेशन के बाद तय होता है।'
-            : 'Submit enquiries across flexible tiers — from under ₹1 Lakh repainting or woodwork jobs to ₹5 Crore+ turnkey residential and commercial builds. Final pricing is confirmed only after site inspection and quotation review.'}
+            ? 'हर काम का अंतिम बजट, समय-सीमा और मटेरियल हमेशा साइट समीक्षा और लिखित कोटेशन के बाद तय होता है।'
+            : 'Final budget, materials, and timeline are confirmed only after site inspection and a written quotation.'}
         </p>
       </div>
 
@@ -94,8 +107,8 @@ export const ServicesPage: React.FC = () => {
           const visual = getServiceVisual(service.id);
           const waServiceMsg =
             lang === 'hi'
-              ? `नमस्ते BuildBridge, मुझे "${service.hi} (${service.en})" सेवा के बारे में जानकारी चाहिए।`
-              : `Hi BuildBridge, I would like to ask about "${service.en} (${service.hi})".`;
+              ? `नमस्ते ${BUSINESS_NAME}, मुझे "${service.hi} (${service.en})" सेवा के बारे में जानकारी चाहिए।`
+              : `Hello, I would like to enquire about "${service.en}" from ${BUSINESS_NAME}.`;
           const waServiceHref = SITE_CONTACT.getWhatsAppCustomHref(
             waServiceMsg,
             siteSettings?.whatsapp_digits,

@@ -134,7 +134,7 @@ export const QuotationLogoSettingsCard: React.FC<QuotationLogoSettingsCardProps>
       <div className="grid grid-cols-3 gap-1.5 text-[11px] font-semibold">
         {(
           [
-            { id: 'buildbridge', label: isHi ? 'BuildBridge लोगो' : 'BuildBridge Default' },
+            { id: 'buildbridge', label: isHi ? 'M N CONSTRUCTION AND PAINT WORKS लोगो' : 'M N CONSTRUCTION AND PAINT WORKS Default' },
             { id: 'custom', label: isHi ? 'कस्टम लोगो' : 'Custom Logo' },
             { id: 'none', label: isHi ? 'बिना लोगो' : 'No Logo' },
           ] as const
@@ -176,7 +176,7 @@ export const QuotationLogoSettingsCard: React.FC<QuotationLogoSettingsCardProps>
           ) : effectiveMode === 'buildbridge' ? (
             <img
               src="/brand/logo.svg"
-              alt="BuildBridge logo"
+              alt="M N CONSTRUCTION AND PAINT WORKS logo"
               className="h-9 w-auto max-w-[130px] object-contain"
             />
           ) : (
@@ -304,8 +304,8 @@ export const QuotationLogoSettingsCard: React.FC<QuotationLogoSettingsCardProps>
             }
           />
           {isHi
-            ? 'कस्टम लोगो के साथ BuildBridge लोगो भी दिखाएँ'
-            : 'Also show BuildBridge logo alongside my custom logo'}
+            ? 'कस्टम लोगो के साथ M N CONSTRUCTION AND PAINT WORKS लोगो भी दिखाएँ'
+            : 'Also show M N CONSTRUCTION AND PAINT WORKS logo alongside my custom logo'}
         </label>
       )}
     </div>

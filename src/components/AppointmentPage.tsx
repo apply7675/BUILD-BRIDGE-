@@ -18,14 +18,15 @@ import {
   X,
 } from 'lucide-react';
 import {
-  ALL_SERVICES,
   INDIAN_STATES_LIST,
+  NON_OFFERED_TECHNICAL_NOTICE,
   PROJECT_BUDGET_OPTIONS,
   PROPERTY_TYPES,
   SITE_CONTACT,
   TIME_SLOTS,
   UPLOAD_PREVIEW_LIMITS,
   URGENCY_OPTIONS,
+  VERIFIED_PUBLIC_SERVICES,
 } from '../config/siteConfig';
 import { useApp } from '../context/AppContext';
 import { PROFESSIONAL_LISTINGS } from '../data/siteData';
@@ -99,7 +100,7 @@ export const AppointmentPage: React.FC = () => {
   // Section C: Project Requirements
   const [propertyType, setPropertyType] = useState(PROPERTY_TYPES[1].id);
   const [services, setServices] = useState<ServiceId[]>(() =>
-    appointmentPrefill.serviceId ? [appointmentPrefill.serviceId] : ['construction'],
+    appointmentPrefill.serviceId ? [appointmentPrefill.serviceId] : ['painting'],
   );
   const [customServiceNote, setCustomServiceNote] = useState('');
   const [plotArea, setPlotArea] = useState('');
@@ -245,9 +246,14 @@ export const AppointmentPage: React.FC = () => {
   const validateStep = (targetStep: 1 | 2 | 3): string | null => {
     if (targetStep >= 1) {
       if (customerName.trim().length < 2) return t.appointmentPage.errors.name;
-      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) return t.appointmentPage.errors.email;
-      if (preferredContact === 'phone' && phone.trim().length < 8) {
-        return t.appointmentPage.errors.phoneRequired;
+      const phoneDigits = (whatsappNumber || phone).replace(/[^\d]/g, '');
+      if (phoneDigits.length < 10) {
+        return lang === 'hi'
+          ? 'कृपया सही 10 अंकों का मोबाइल / WhatsApp नंबर लिखें।'
+          : 'Please enter a valid 10-digit mobile or WhatsApp number.';
+      }
+      if (email.trim() && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) {
+        return t.appointmentPage.errors.email;
       }
       if (!city.trim()) return t.appointmentPage.errors.city;
     }
@@ -364,6 +370,8 @@ export const AppointmentPage: React.FC = () => {
           share_contact_with_assigned: shareContactWithAssigned,
           is_public_brief: isPublicBrief,
           private_image_paths: uploadedPrivatePaths,
+          customer_consent: true,
+          consent_recorded_at: new Date().toISOString(),
           status: 'Site Visit Requested',
         });
 
@@ -593,7 +601,7 @@ export const AppointmentPage: React.FC = () => {
     <div className="mx-auto max-w-4xl px-4 py-8 pb-20 sm:px-6 lg:px-8">
       <div className="border-b border-[#E4E0D8] pb-6">
         <p className="text-xs font-bold uppercase tracking-[0.12em] text-[#0B3D2E]">
-          {lang === 'hi' ? 'BuildBridge WhatsApp पूछताछ प्रणाली' : 'BuildBridge Project Enquiry System'}
+          {lang === 'hi' ? 'M N CONSTRUCTION AND PAINT WORKS WhatsApp पूछताछ प्रणाली' : 'M N CONSTRUCTION AND PAINT WORKS Project Enquiry System'}
         </p>
         <h1 className="mt-1 font-display text-3xl font-bold tracking-tight text-[#202522]">
           {lang === 'hi' ? 'प्रोजेक्ट पूछताछ और साइट विज़िट अनुरोध' : 'Project Enquiry & Site Visit Request'}
@@ -736,25 +744,13 @@ export const AppointmentPage: React.FC = () => {
 
               <div className="mt-4 grid gap-4 sm:grid-cols-3">
                 <div>
-                  <label htmlFor="appt-email" className="block text-xs font-medium text-[#202522]">
-                    {t.appointmentPage.fields.email}
-                  </label>
-                  <input
-                    id="appt-email"
-                    type="email"
-                    value={email}
-                    onChange={(e) => setEmail(e.target.value)}
-                    placeholder="name@example.com"
-                    className="mt-1.5 h-11 w-full rounded-lg border border-[#D8D3C8] bg-[#FAF9F6] px-3 text-sm text-[#202522]"
-                  />
-                </div>
-                <div>
                   <label htmlFor="appt-phone" className="block text-xs font-medium text-[#202522]">
-                    {lang === 'hi' ? 'मोबाइल नंबर' : 'Mobile Number'}
+                    {lang === 'hi' ? 'मोबाइल नंबर *' : 'Mobile Number *'}
                   </label>
                   <input
                     id="appt-phone"
                     type="tel"
+                    inputMode="tel"
                     value={phone}
                     onChange={(e) => setPhone(e.target.value)}
                     placeholder="+91 98XXXXXXXX"
@@ -768,13 +764,32 @@ export const AppointmentPage: React.FC = () => {
                   <input
                     id="appt-wa"
                     type="tel"
+                    inputMode="tel"
                     value={whatsappNumber}
                     onChange={(e) => setWhatsappNumber(e.target.value)}
                     placeholder="+91 98XXXXXXXX"
                     className="mt-1.5 h-11 w-full rounded-lg border border-[#D8D3C8] bg-[#FAF9F6] px-3 text-sm text-[#202522]"
                   />
                 </div>
+                <div>
+                  <label htmlFor="appt-email" className="block text-xs font-medium text-[#202522]">
+                    {lang === 'hi' ? 'ईमेल (वैकल्पिक)' : 'Email (Optional)'}
+                  </label>
+                  <input
+                    id="appt-email"
+                    type="email"
+                    value={email}
+                    onChange={(e) => setEmail(e.target.value)}
+                    placeholder="name@example.com"
+                    className="mt-1.5 h-11 w-full rounded-lg border border-[#D8D3C8] bg-[#FAF9F6] px-3 text-sm text-[#202522]"
+                  />
+                </div>
               </div>
+              <p className="mt-2 text-[11px] text-[#707873]">
+                {lang === 'hi'
+                  ? 'गोपनीयता: आपका फ़ोन नंबर वेबसाइट पर कभी सार्वजनिक रूप से नहीं दिखाया जाता।'
+                  : 'Privacy: Your phone number is kept private and is never published on the website.'}
+              </p>
             </div>
 
             <div className="border-t border-[#E4E0D8] pt-6">
@@ -980,14 +995,14 @@ export const AppointmentPage: React.FC = () => {
                     : 'Select Required Services (one or more) *'}
                 </span>
                 <div className="mt-2 grid gap-2 sm:grid-cols-2 md:grid-cols-3">
-                  {ALL_SERVICES.map((srv) => {
+                  {VERIFIED_PUBLIC_SERVICES.map((srv) => {
                     const checked = services.includes(srv.id);
                     return (
                       <button
                         key={srv.id}
                         type="button"
                         onClick={() => toggleService(srv.id)}
-                        className={`flex min-h-[40px] items-center justify-between gap-2 rounded-lg border px-3 py-2 text-left text-xs font-medium transition-colors ${
+                        className={`flex min-h-[44px] items-center justify-between gap-2 rounded-lg border px-3 py-2 text-left text-xs font-medium transition-colors ${
                           checked
                             ? 'border-[#0B3D2E] bg-[#0B3D2E]/10 font-semibold text-[#0B3D2E]'
                             : 'border-[#D8D3C8] bg-[#FAF9F6] text-[#202522] hover:bg-[#EDEAE2]'
@@ -999,6 +1014,9 @@ export const AppointmentPage: React.FC = () => {
                     );
                   })}
                 </div>
+                <p className="mt-2 text-[11px] leading-relaxed text-[#707873]">
+                  {NON_OFFERED_TECHNICAL_NOTICE[lang]}
+                </p>
                 {services.includes('other') && (
                   <input
                     type="text"
@@ -1279,8 +1297,8 @@ export const AppointmentPage: React.FC = () => {
               />
               <span>
                 {lang === 'hi'
-                  ? 'मैं सहमत हूँ कि मेरा संपर्क विवरण और प्रोजेक्ट जानकारी WhatsApp (+91 98217 42695) या ईमेल ड्राफ्ट संदेश में तैयार की जाए ताकि मैं उसे स्वयं जांचकर भेज सकूँ। *'
-                  : 'I consent to placing my contact and project details into a WhatsApp (+91 98217 42695) or email draft message so I can review and send it manually. *'}
+                  ? 'मैं सहमति देता/देती हूँ कि मेरा नाम, फ़ोन नंबर और काम का विवरण मेरी पूछताछ के जवाब व कोटेशन के लिए निजी रूप से सुरक्षित रखा जाए और WhatsApp (+91 98217 42695) या ईमेल ड्राफ्ट में तैयार किया जाए। (फ़ोन नंबर कभी सार्वजनिक नहीं होंगे) *'
+                  : 'I consent to storing my name, phone number, and project details privately so the owner can respond with a quotation, and to preparing a WhatsApp (+91 98217 42695) or email draft to send manually. (Phone numbers are never made public.) *'}
               </span>
             </label>
           </div>

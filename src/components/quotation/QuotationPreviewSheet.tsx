@@ -138,7 +138,7 @@ export const QuotationPreviewSheet: React.FC<QuotationPreviewSheetProps> = ({
           {doc.showBothLogos && (
             <img
               src={defaultBrandLogoSrc}
-              alt="BuildBridge"
+              alt="M N CONSTRUCTION AND PAINT WORKS"
               crossOrigin="anonymous"
               style={{
                 height: `${Math.max(28, Math.round(logoSizePx * 0.62))}px`,
@@ -151,11 +151,11 @@ export const QuotationPreviewSheet: React.FC<QuotationPreviewSheetProps> = ({
       );
     }
 
-    // Default BuildBridge vector logo
+    // Default M N CONSTRUCTION AND PAINT WORKS vector logo
     return (
       <img
         src={defaultBrandLogoSrc}
-        alt="BuildBridge"
+        alt="M N CONSTRUCTION AND PAINT WORKS"
         crossOrigin="anonymous"
         style={{
           height: `${Math.min(60, Math.max(32, Math.round(logoSizePx * 0.78)))}px`,
@@ -210,7 +210,7 @@ export const QuotationPreviewSheet: React.FC<QuotationPreviewSheetProps> = ({
           className="font-display text-base font-extrabold leading-snug tracking-tight sm:text-lg"
           style={{ color: isDark ? accent : primary }}
         >
-          {doc.companyName || (isHi ? 'आपकी कंपनी का नाम' : 'BuildBridge Partner')}
+          {doc.companyName || (isHi ? 'आपकी कंपनी का नाम' : 'M N CONSTRUCTION AND PAINT WORKS')}
         </p>
         {doc.proprietorName && (
           <p className={`text-[10.5px] font-medium leading-snug ${mutedText}`}>
@@ -230,7 +230,7 @@ export const QuotationPreviewSheet: React.FC<QuotationPreviewSheetProps> = ({
                 className="font-display text-base font-extrabold leading-snug tracking-tight sm:text-lg"
                 style={{ color: isDark ? accent : primary }}
               >
-                {doc.companyName || (isHi ? 'आपकी कंपनी का नाम' : 'BuildBridge Partner')}
+                {doc.companyName || (isHi ? 'आपकी कंपनी का नाम' : 'M N CONSTRUCTION AND PAINT WORKS')}
               </p>
               {doc.proprietorName && (
                 <p className={`text-[10.5px] font-medium leading-snug ${mutedText}`}>

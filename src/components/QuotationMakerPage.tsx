@@ -369,7 +369,7 @@ export const QuotationMakerPage: React.FC = () => {
     if (!upiValidation.isValid || advanceSummary.advancePayable <= 0) return null;
     return buildUpiUri({
       upiId: upiValidation.normalized,
-      payeeName: doc.upiPayeeName || doc.companyName || 'BuildBridge Business',
+      payeeName: doc.upiPayeeName || doc.companyName || 'M N CONSTRUCTION AND PAINT WORKS',
       amount: advanceSummary.advancePayable,
       quoteNumber: doc.quoteNumber || 'Quotation',
       note: doc.upiNote,
@@ -584,7 +584,7 @@ export const QuotationMakerPage: React.FC = () => {
 
     ctx.fillStyle = '#FFFFFF';
     ctx.font = 'bold 38px sans-serif';
-    ctx.fillText(doc.companyName || 'BuildBridge Quotation', 56, 62);
+    ctx.fillText(doc.companyName || 'M N CONSTRUCTION AND PAINT WORKS Quotation', 56, 62);
     ctx.font = '20px sans-serif';
     ctx.fillStyle = '#F2E7CA';
     ctx.fillText(`${doc.docType} · ${doc.quoteNumber} · ${doc.issueDate}`, 56, 102);
@@ -901,7 +901,7 @@ export const QuotationMakerPage: React.FC = () => {
               : 'Free · Zero Paid API · Zero Watermark · ₹ INR'}
           </p>
           <h1 className="mt-1 font-display text-2xl font-bold tracking-tight text-[#202522] sm:text-3xl">
-            {isHi ? 'BuildBridge कोटेशन मेकर स्टूडियो' : 'BuildBridge Quotation Maker Studio'}
+            {isHi ? 'M N CONSTRUCTION AND PAINT WORKS कोटेशन मेकर स्टूडियो' : 'M N CONSTRUCTION AND PAINT WORKS Quotation Maker Studio'}
           </h1>
           <p className="mt-1 text-xs text-[#707873] sm:text-sm">
             {isHi
@@ -2852,7 +2852,7 @@ export const QuotationMakerPage: React.FC = () => {
               />
               <button
                 type="button"
-                onClick={() => downloadJson(savedDocs, 'buildbridge-quotations-backup.json')}
+                onClick={() => downloadJson(savedDocs, 'mn-construction-quotations-backup.json')}
                 className="inline-flex min-h-[38px] items-center gap-1.5 rounded-lg bg-[#0B3D2E] px-3 py-1.5 text-xs font-semibold text-white"
               >
                 <Download className="h-3.5 w-3.5" />

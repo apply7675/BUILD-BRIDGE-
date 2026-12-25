@@ -284,7 +284,7 @@ export const WorkPlannerTool: React.FC = () => {
       ['ID', 'Phase', 'Task', 'StartDate', 'EndDate', 'ProgressPct', 'DependsOn', 'Assignee', 'BudgetINR', 'Workers', 'Milestone', 'Status'],
       ...tasks.map((t) => [t.id, t.phase, t.title, t.startDate, t.endDate, t.progress, t.dependsOn, t.assignee, t.budgetInr, t.workers, t.isMilestone, t.actualStatus]),
     ];
-    downloadCsv(rows, 'buildbridge-4d-schedule.csv');
+    downloadCsv(rows, 'mn-construction-4d-schedule.csv');
   };
 
   const handleImportGanttCsv = async (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -647,7 +647,7 @@ export const WorkPlannerTool: React.FC = () => {
                 <Upload className="h-3.5 w-3.5" /> JSON
               </button>
               <input ref={fileInputRef} type="file" accept=".json" onChange={async (e) => { const f = e.target.files?.[0]; e.target.value = ''; if (!f) return; try { const p = JSON.parse(await f.text()) as ChecklistMap; if (p?.site_visit) setLists(p); } catch { flash(tt.common.invalidImport); } }} className="hidden" />
-              <button type="button" onClick={() => downloadJson(lists, 'buildbridge-checklists.json')} className="inline-flex min-h-[34px] items-center gap-1 rounded-lg border border-[#D8D3C8] px-2.5 text-xs">
+              <button type="button" onClick={() => downloadJson(lists, 'mn-construction-checklists.json')} className="inline-flex min-h-[34px] items-center gap-1 rounded-lg border border-[#D8D3C8] px-2.5 text-xs">
                 <Download className="h-3.5 w-3.5" /> JSON
               </button>
             </div>

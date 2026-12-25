@@ -34,7 +34,7 @@ export const COMMUNITY_REVIEWS: CommunityReview[] = [
     projectHi: '2BHK पेंटिंग व फॉल्स सीलिंग',
     projectEn: '2BHK Painting & False Ceiling',
     commentHi:
-      'मुझे निर्माण का ज़्यादा ज्ञान नहीं था, लेकिन BuildBridge के सिंपल कॉस्ट एस्टीमेटर से सिर्फ कमरे और क्षेत्रफल डालते ही शुरुआती बजट समझ आ गया। ठेकेदार से बात करना बहुत आसान हुआ।',
+      'मुझे निर्माण का ज़्यादा ज्ञान नहीं था, लेकिन M N CONSTRUCTION AND PAINT WORKS के सिंपल कॉस्ट एस्टीमेटर से सिर्फ कमरे और क्षेत्रफल डालते ही शुरुआती बजट समझ आ गया। ठेकेदार से बात करना बहुत आसान हुआ।',
     commentEn:
       'I had no background in construction math, yet Simple Mode gave me a clear starting budget just by entering rooms and area. Comparing contractor discussions became far easier.',
     isIllustrativeSample: true,

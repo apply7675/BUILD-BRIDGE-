@@ -276,7 +276,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     }
 
     if (errors.length > 0) {
-      console.warn('[BuildBridge] Profile load error:', errors.join(' | '));
+      console.warn('[MNConstruction] Profile load error:', errors.join(' | '));
       setProfileLoadError(errors[0]);
     }
 

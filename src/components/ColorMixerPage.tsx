@@ -381,7 +381,7 @@ export const ColorMixerPage: React.FC = () => {
     ctx.font = '18px sans-serif';
     ctx.fillText(`RGB(${rgb.r}, ${rgb.g}, ${rgb.b}) — Digital estimate only`, 28, 372);
     canvas.toBlob((blob) => {
-      if (blob) downloadBlob(blob, `buildbridge-swatch-${hex.replace('#', '')}.png`);
+      if (blob) downloadBlob(blob, `mn-construction-swatch-${hex.replace('#', '')}.png`);
     }, 'image/png');
   };
 
@@ -813,7 +813,7 @@ export const ColorMixerPage: React.FC = () => {
                   <button type="button" onClick={() => copyValue('mix-hex', mixedResult.activeHex)} className="inline-flex min-h-[36px] items-center gap-1 rounded-lg border border-[#D8D3C8] px-3 text-xs font-semibold">
                     {copiedField === 'mix-hex' ? <Check className="h-3.5 w-3.5 text-[#0B3D2E]" /> : <Copy className="h-3.5 w-3.5" />} HEX
                   </button>
-                  <button type="button" onClick={() => downloadSwatchPng(mixedResult.activeHex, 'BuildBridge Mix')} className="inline-flex min-h-[36px] items-center gap-1 rounded-lg border border-[#D8D3C8] px-3 text-xs font-semibold">
+                  <button type="button" onClick={() => downloadSwatchPng(mixedResult.activeHex, 'M N Mix')} className="inline-flex min-h-[36px] items-center gap-1 rounded-lg border border-[#D8D3C8] px-3 text-xs font-semibold">
                     <Download className="h-3.5 w-3.5" /> PNG Swatch
                   </button>
                   <button type="button" onClick={() => { setWallHex(mixedResult.activeHex); setWallInput(mixedResult.activeHex); setTab('room'); }} className="inline-flex min-h-[36px] items-center gap-1 rounded-lg bg-[#0B3D2E] px-3 text-xs font-semibold text-white">

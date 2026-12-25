@@ -74,7 +74,7 @@ export async function generateCostEstimatePdf(
       pdf.setFontSize(8);
       pdf.setTextColor(100, 106, 102);
       pdf.text(
-        `BuildBridge Preliminary Estimate  |  Page ${p + 1} of ${pageCount}`,
+        `M N CONSTRUCTION AND PAINT WORKS Preliminary Estimate  |  Page ${p + 1} of ${pageCount}`,
         pageWidthMm / 2,
         pageHeightMm - 3,
         { align: 'center' },
@@ -83,7 +83,7 @@ export async function generateCostEstimatePdf(
 
     const blob = pdf.output('blob');
     const blobUrl = URL.createObjectURL(blob);
-    const safeName = (estimate.title || 'buildbridge-estimate')
+    const safeName = (estimate.title || 'mn-construction-estimate')
       .toLowerCase()
       .replace(/[^a-z0-9]+/g, '-')
       .replace(/^-|-$/g, '')
@@ -91,7 +91,7 @@ export async function generateCostEstimatePdf(
     return {
       blob,
       blobUrl,
-      filename: `${safeName || 'buildbridge-estimate'}.pdf`,
+      filename: `${safeName || 'mn-construction-estimate'}.pdf`,
       pageCount,
     };
   } finally {

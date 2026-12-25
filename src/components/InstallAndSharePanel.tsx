@@ -43,7 +43,7 @@ function isPreviewOrUnpublishedOrigin(rawOrigin: string): boolean {
 }
 
 /**
- * Draws the crisp BuildBridge architectural arch mark centered inside a white
+ * Draws the crisp M N CONSTRUCTION AND PAINT WORKS architectural arch mark centered inside a white
  * padded badge on top of a high-ECC ('H') QR canvas so the code stays scannable.
  */
 function drawCenteredBrandMarkOnCanvas(
@@ -138,7 +138,7 @@ export const InstallAndSharePanel: React.FC = () => {
   const { lang, t, siteSettings } = useApp();
   const { isInstallable, isInstalled, isIOS, install } = usePWAInstall();
 
-  const brandName = siteSettings?.brand_name?.trim() || 'BuildBridge';
+  const brandName = siteSettings?.brand_name?.trim() || 'M N CONSTRUCTION AND PAINT WORKS';
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
 
   const [includeLogoInQr, setIncludeLogoInQr] = useState(true);
@@ -306,7 +306,7 @@ export const InstallAndSharePanel: React.FC = () => {
       ctx.fillStyle = '#1F4D3A';
       ctx.font = '600 22px sans-serif';
       ctx.fillText(
-        lang === 'hi' ? 'स्कैन करें और BuildBridge खोलें' : 'Scan to open BuildBridge',
+        lang === 'hi' ? 'स्कैन करें और M N CONSTRUCTION AND PAINT WORKS खोलें' : 'Scan to open M N CONSTRUCTION AND PAINT WORKS',
         exportCanvas.width / 2,
         headerH + qrSize + 44,
       );
@@ -316,7 +316,7 @@ export const InstallAndSharePanel: React.FC = () => {
       ctx.fillText(deployedUrl, exportCanvas.width / 2, headerH + qrSize + 76);
 
       exportCanvas.toBlob((blob) => {
-        if (blob) downloadBlob(blob, 'buildbridge-qr-code.png');
+        if (blob) downloadBlob(blob, 'mn-construction-qr-code.png');
       }, 'image/png');
     } catch {
       setQrError(true);
@@ -326,7 +326,7 @@ export const InstallAndSharePanel: React.FC = () => {
   const handleDownloadSvg = () => {
     if (!svgMarkup) return;
     const blob = new Blob([svgMarkup], { type: 'image/svg+xml;charset=utf-8' });
-    downloadBlob(blob, 'buildbridge-qr-code.svg');
+    downloadBlob(blob, 'mn-construction-qr-code.svg');
   };
 
   return (
@@ -344,13 +344,13 @@ export const InstallAndSharePanel: React.FC = () => {
           </p>
           <h2 className="mt-1 font-display text-2xl font-bold text-[#1C1B18]">
             {lang === 'hi'
-              ? 'BuildBridge इंस्टॉल करें और साझा करें'
-              : 'Install & Share BuildBridge'}
+              ? 'M N CONSTRUCTION AND PAINT WORKS इंस्टॉल करें और साझा करें'
+              : 'Install & Share M N CONSTRUCTION AND PAINT WORKS'}
           </h2>
           <p className="mt-1.5 text-sm leading-relaxed text-[#5F5D57]">
             {lang === 'hi'
               ? 'मोबाइल, टैबलेट या लैपटॉप पर इसे सीधे ब्राउज़र से वेब ऐप (PWA) की तरह जोड़ें। कोई भी फ़र्ज़ी APK नहीं है।'
-              : 'Add BuildBridge straight from your browser as a web app (PWA) on Android, iPhone/iPad, or desktop.'}
+              : 'Add M N CONSTRUCTION AND PAINT WORKS straight from your browser as a web app (PWA) on Android, iPhone/iPad, or desktop.'}
           </p>
         </div>
 
@@ -394,13 +394,13 @@ export const InstallAndSharePanel: React.FC = () => {
               <div>
                 <p className="font-semibold">
                   {lang === 'hi'
-                    ? 'BuildBridge को पब्लिश करें ताकि इसका इंस्टॉल लिंक और QR कोड बन सके'
-                    : 'Publish BuildBridge to create its install link and QR code'}
+                    ? 'M N CONSTRUCTION AND PAINT WORKS को पब्लिश करें ताकि इसका इंस्टॉल लिंक और QR कोड बन सके'
+                    : 'Publish M N CONSTRUCTION AND PAINT WORKS to create its install link and QR code'}
                 </p>
                 <p className="mt-1 text-xs leading-relaxed text-amber-900">
                   {lang === 'hi'
                     ? 'अस्थायी प्रिव्यू लिंक के लिए QR कोड नहीं बनाया जाता। जब आप वेबसाइट को अपने लाइव डोमेन (जैसे Firebase Hosting या पब्लिश्ड URL) पर खोलेंगे, तो यहाँ असली स्कैन करने योग्य QR कोड, कॉपी लिंक और डाउनलोड बटन अपने आप तैयार हो जाएँगे।'
-                    : 'We never generate a QR code for a temporary preview or localhost URL. Once BuildBridge is published and opened at its live URL, this panel automatically generates the scannable QR code, copy link, and PNG/SVG downloads.'}
+                    : 'We never generate a QR code for a temporary preview or localhost URL. Once M N CONSTRUCTION AND PAINT WORKS is published and opened at its live URL, this panel automatically generates the scannable QR code, copy link, and PNG/SVG downloads.'}
                 </p>
               </div>
             </div>
@@ -414,8 +414,8 @@ export const InstallAndSharePanel: React.FC = () => {
                   ref={canvasRef}
                   aria-label={
                     lang === 'hi'
-                      ? 'BuildBridge इंस्टॉल QR कोड'
-                      : 'BuildBridge Install QR Code'
+                      ? 'M N CONSTRUCTION AND PAINT WORKS इंस्टॉल QR कोड'
+                      : 'M N CONSTRUCTION AND PAINT WORKS Install QR Code'
                   }
                   className="block h-52 w-52 sm:h-56 sm:w-56"
                 />
@@ -429,8 +429,8 @@ export const InstallAndSharePanel: React.FC = () => {
                   className="h-4 w-4 accent-[#1F4D3A]"
                 />
                 {lang === 'hi'
-                  ? 'QR के बीच में BuildBridge लोगो रखें (ECC-H)'
-                  : 'Include BuildBridge logo in QR center (High ECC)'}
+                  ? 'QR के बीच में M N CONSTRUCTION AND PAINT WORKS लोगो रखें (ECC-H)'
+                  : 'Include M N CONSTRUCTION AND PAINT WORKS logo in QR center (High ECC)'}
               </label>
 
               {qrError && (
@@ -464,8 +464,8 @@ export const InstallAndSharePanel: React.FC = () => {
                 </div>
                 <p className="mt-1.5 text-xs text-[#5F5D57]">
                   {lang === 'hi'
-                    ? 'अपने फ़ोन के कैमरे से यह QR स्कैन करके सीधे यह पब्लिश्ड BuildBridge साइट खोलें।'
-                    : 'Scan with any phone camera to open this exact published BuildBridge address.'}
+                    ? 'अपने फ़ोन के कैमरे से यह QR स्कैन करके सीधे यह पब्लिश्ड M N CONSTRUCTION AND PAINT WORKS साइट खोलें।'
+                    : 'Scan with any phone camera to open this exact published M N CONSTRUCTION AND PAINT WORKS address.'}
                 </p>
               </div>
 
@@ -569,7 +569,7 @@ export const InstallAndSharePanel: React.FC = () => {
         <p>
           {lang === 'hi'
             ? '“ऐप इंस्टॉल करें” बटन आपके डिवाइस पर केवल इस वेबसाइट (PWA) को जोड़ता है — यह कोई APK फ़ाइल डाउनलोड नहीं करता। Google Play Store या Apple App Store पर अलग से मोबाइल ऐप पब्लिश करने की प्रक्रिया अलग होती है।'
-            : '“Install App” adds the BuildBridge website (PWA) to your device where supported—there is no APK download. Publishing a separate Android Google Play or iOS App Store app is a different process.'}
+            : '“Install App” adds the M N CONSTRUCTION AND PAINT WORKS website (PWA) to your device where supported—there is no APK download. Publishing a separate Android Google Play or iOS App Store app is a different process.'}
         </p>
       </div>
     </section>
