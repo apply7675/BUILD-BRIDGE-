@@ -25,6 +25,7 @@ import { buildSafeCsv, downloadCsvFile } from '../../utils/csvExport';
 import { generateReferenceId } from '../../lib/contactLinks';
 import { logAdminAuditEvent, supabase } from '../../lib/supabaseClient';
 import type { AppointmentStatus, DbAppointmentRecord, ServiceId } from '../../types';
+import { CallActionLink } from '../CallActionLink';
 import { CertificateTemplateCard } from './CertificateTemplateCard';
 
 interface OwnerModeDashboardProps {
@@ -671,13 +672,14 @@ export const OwnerModeDashboard: React.FC<OwnerModeDashboardProps> = ({
                   {/* Quick Call & WhatsApp Row */}
                   <div className="grid grid-cols-2 gap-2.5">
                     {phoneHref ? (
-                      <a
-                        href={phoneHref}
+                      <CallActionLink
+                        phone={rec.customer_phone || ''}
+                        label={rec.customer_name || (lang === 'hi' ? 'ग्राहक को कॉल करें' : 'Call Customer')}
                         className="inline-flex min-h-[50px] items-center justify-center gap-2 rounded-xl bg-[#0B3D2E] px-3 py-2 text-sm font-bold text-[#F8F7F2] hover:bg-[#072B20]"
                       >
                         <Phone className="h-4 w-4 text-[#C99A35]" aria-hidden="true" />
                         <span>फोन करें</span>
-                      </a>
+                      </CallActionLink>
                     ) : (
                       <span className="inline-flex min-h-[50px] items-center justify-center rounded-xl border border-[#E4E0D8] text-xs text-[#707873]">
                         फ़ोन उपलब्ध नहीं
@@ -1038,9 +1040,10 @@ export const OwnerModeDashboard: React.FC<OwnerModeDashboardProps> = ({
                   .filter((a) => a.customer_phone)
                   .slice(0, 12)
                   .map((rec) => (
-                    <a
+                    <CallActionLink
                       key={rec.id}
-                      href={cleanPhoneHref(rec.customer_phone)}
+                      phone={rec.customer_phone || ''}
+                      label={rec.customer_name || (lang === 'hi' ? 'ग्राहक को कॉल करें' : 'Call Customer')}
                       className="flex min-h-[58px] items-center justify-between gap-3 rounded-2xl border-2 border-[#0B3D2E] bg-[#FAF9F6] px-4 py-3 hover:bg-[#ECF4F1]"
                     >
                       <div>
@@ -1048,7 +1051,7 @@ export const OwnerModeDashboard: React.FC<OwnerModeDashboardProps> = ({
                         <p className="font-mono-num text-xs text-[#5F5D57]">{rec.customer_phone}</p>
                       </div>
                       <Phone className="h-6 w-6 shrink-0 text-[#0B3D2E]" />
-                    </a>
+                    </CallActionLink>
                   ))
               )}
             </div>

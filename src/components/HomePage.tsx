@@ -25,6 +25,7 @@ import {
 import { useApp } from '../context/AppContext';
 import { PORTFOLIO_ITEMS } from '../data/siteData';
 import { getServiceVisual } from '../data/serviceVisuals';
+import { CallActionLink } from './CallActionLink';
 import { InstallAndSharePanel } from './InstallAndSharePanel';
 import { PWAInstallButton } from './PWAInstallButton';
 import { ReviewsSection } from './ReviewsSection';
@@ -54,7 +55,6 @@ export const HomePage: React.FC = () => {
     () => PORTFOLIO_ITEMS.filter((item) => HOME_REFERENCE_IDS.has(item.id)),
     [],
   );
-  const phoneHref = SITE_CONTACT.getTelHref(siteSettings?.business_phone);
   const waHref = SITE_CONTACT.getWhatsAppSimpleHref(lang, siteSettings?.whatsapp_digits);
 
   const noticeText =
@@ -143,13 +143,15 @@ export const HomePage: React.FC = () => {
                   <MessageCircle className="h-4 w-4 text-[#25D366]" aria-hidden="true" />
                   {lang === 'hi' ? 'WhatsApp करें' : 'WhatsApp'}
                 </a>
-                <a
-                  href={phoneHref}
+                <CallActionLink
+                  phone={siteSettings?.business_phone}
+                  fallbackPhone={siteSettings?.whatsapp_digits}
+                  label={lang === 'hi' ? 'कॉल करें' : 'Call Now'}
                   className="inline-flex min-h-[48px] items-center gap-2 rounded-lg border border-[#102A43]/25 bg-white px-4 py-2.5 text-sm font-semibold text-[#102A43] transition-colors hover:bg-[#EDEAE2] whitespace-nowrap"
                 >
                   <Phone className="h-4 w-4 text-[#C99A35]" aria-hidden="true" />
                   {lang === 'hi' ? 'कॉल करें' : 'Call Now'}
-                </a>
+                </CallActionLink>
                 <PWAInstallButton />
               </div>
             </div>

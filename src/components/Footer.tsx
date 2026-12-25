@@ -13,11 +13,13 @@ import {
   BUSINESS_TAGLINE_HI,
   LEGAL_DOCUMENT_IDENTITY,
   SITE_CONTACT,
+  formatPhoneDisplay,
 } from '../config/siteConfig';
 import { useApp } from '../context/AppContext';
 import { TOOLS_TRANSLATIONS } from '../i18n/toolsTranslations';
 import type { AppRoute } from '../types';
 import { BrandLogo } from './BrandLogo';
+import { CallActionLink } from './CallActionLink';
 
 export const Footer: React.FC = () => {
   const { lang, t, ta, navigate, replayWelcome, siteSettings, isApprovedAdmin } = useApp();
@@ -26,7 +28,10 @@ export const Footer: React.FC = () => {
     lang,
     siteSettings?.whatsapp_digits,
   );
-  const phoneHref = SITE_CONTACT.getTelHref(siteSettings?.business_phone);
+  const phoneDisplay = formatPhoneDisplay(
+    siteSettings?.business_phone,
+    siteSettings?.whatsapp_digits,
+  );
   const emailHref = SITE_CONTACT.getMailtoSimpleHref(
     lang,
     siteSettings?.owner_email,
@@ -192,16 +197,18 @@ export const Footer: React.FC = () => {
                 </span>
               </a>
 
-              <a
-                href={phoneHref}
+              <CallActionLink
+                phone={siteSettings?.business_phone}
+                fallbackPhone={siteSettings?.whatsapp_digits}
+                label={lang === 'hi' ? 'कॉल करें' : 'Call Now'}
                 className="flex min-h-[40px] items-center gap-2.5 rounded-lg border border-[#2C6250] px-3.5 py-2 text-[#F8F7F2] transition-colors hover:bg-[#072B20]"
               >
                 <Phone className="h-4 w-4 shrink-0 text-[#C99A35]" aria-hidden="true" />
                 <span className="truncate">
                   {lang === 'hi' ? 'कॉल करें: ' : 'Call Now: '}
-                  {siteSettings?.business_phone?.trim() || SITE_CONTACT.whatsappDisplay}
+                  {phoneDisplay}
                 </span>
-              </a>
+              </CallActionLink>
 
               <a
                 href={emailHref}

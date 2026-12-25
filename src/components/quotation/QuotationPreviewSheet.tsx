@@ -69,7 +69,7 @@ export const QuotationPreviewSheet: React.FC<QuotationPreviewSheetProps> = ({
       : 'buildbridge';
   const effectiveLogoPos: LogoPosition = doc.logoPosition || 'left';
   const logoSizePx = Math.min(96, Math.max(36, Number(doc.logoSizePx) || 52));
-  const defaultBrandLogoSrc = isDark ? '/brand/logo-light.svg' : '/brand/logo.svg';
+  const defaultBrandLogoSrc = isDark ? '/brand/logo-dark.svg' : '/brand/logo.svg';
 
   const fontClass =
     doc.fontFamily === 'serif'
@@ -77,6 +77,13 @@ export const QuotationPreviewSheet: React.FC<QuotationPreviewSheetProps> = ({
       : doc.fontFamily === 'mono'
         ? 'font-mono'
         : 'font-sans';
+
+  const explicitFontFamily =
+    doc.fontFamily === 'serif'
+      ? 'Georgia, "Noto Sans Devanagari", serif'
+      : doc.fontFamily === 'mono'
+        ? '"JetBrains Mono", "Noto Sans Devanagari", ui-monospace, monospace'
+        : '"DM Sans", "Noto Sans Devanagari", -apple-system, BlinkMacSystemFont, sans-serif';
 
   const scaleClass =
     doc.fontScale === 'compact'
@@ -128,7 +135,6 @@ export const QuotationPreviewSheet: React.FC<QuotationPreviewSheetProps> = ({
           <img
             src={doc.logoDataUrl}
             alt={doc.companyName || 'Company Logo'}
-            crossOrigin="anonymous"
             style={{
               height: `${logoSizePx}px`,
               maxWidth: `${Math.round(logoSizePx * 2.8)}px`,
@@ -139,7 +145,6 @@ export const QuotationPreviewSheet: React.FC<QuotationPreviewSheetProps> = ({
             <img
               src={defaultBrandLogoSrc}
               alt="M N CONSTRUCTION AND PAINT WORKS"
-              crossOrigin="anonymous"
               style={{
                 height: `${Math.max(28, Math.round(logoSizePx * 0.62))}px`,
                 maxWidth: '150px',
@@ -156,7 +161,6 @@ export const QuotationPreviewSheet: React.FC<QuotationPreviewSheetProps> = ({
       <img
         src={defaultBrandLogoSrc}
         alt="M N CONSTRUCTION AND PAINT WORKS"
-        crossOrigin="anonymous"
         style={{
           height: `${Math.min(60, Math.max(32, Math.round(logoSizePx * 0.78)))}px`,
           maxWidth: '210px',
@@ -932,7 +936,6 @@ export const QuotationPreviewSheet: React.FC<QuotationPreviewSheetProps> = ({
               <img
                 src={activeQrSrc}
                 alt="UPI Payment QR Code"
-                crossOrigin="anonymous"
                 className="mx-auto h-28 w-28 object-contain"
               />
               <p className="mt-1 text-[9.5px] font-bold uppercase tracking-wide text-[#0B3D2E]">
@@ -1119,7 +1122,6 @@ export const QuotationPreviewSheet: React.FC<QuotationPreviewSheetProps> = ({
         <img
           src={block.imageDataUrl}
           alt={block.designation || 'Signature'}
-          crossOrigin="anonymous"
           className={`max-h-12 max-w-[160px] object-contain ${
             block.mode === 'drawn' && isDark ? 'invert brightness-200' : ''
           }`}
@@ -1203,7 +1205,6 @@ export const QuotationPreviewSheet: React.FC<QuotationPreviewSheetProps> = ({
             <img
               src={doc.stampDataUrl}
               alt="Company stamp"
-              crossOrigin="anonymous"
               className="h-16 w-16 shrink-0 object-contain opacity-90"
             />
           )}
@@ -1273,7 +1274,11 @@ export const QuotationPreviewSheet: React.FC<QuotationPreviewSheetProps> = ({
   );
 
   return (
-    <div className={`space-y-6 ${fontClass} ${scaleClass}`}>
+    <div
+      className={`space-y-6 ${fontClass} ${scaleClass}`}
+      style={{ fontFamily: explicitFontFamily }}
+      data-pdf-export-mode={forPdfExport ? 'true' : undefined}
+    >
       {/* Section Pages */}
       {sectionPages.map((pageSections, pageIdx) => {
         const isLastContentPage = pageIdx === sectionPages.length - 1;

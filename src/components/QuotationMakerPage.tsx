@@ -6,6 +6,7 @@ import {
   Check,
   Copy,
   Download,
+  ExternalLink,
   Eye,
   FileDown,
   FilePlus2,
@@ -24,6 +25,7 @@ import {
   RotateCcw,
   Save,
   Search,
+  Share2,
   Sparkles,
   Trash2,
   Undo2,
@@ -59,7 +61,10 @@ import {
   validatePaymentScheduleTotal,
 } from '../utils/quotationDefaults';
 import {
+  canUseNativePdfShare,
   generateQuotationPdf,
+  isIOSDevice,
+  sharePdfFile,
   triggerPdfDownload,
   type GeneratedPdfResult,
 } from '../utils/quotationPdfGenerator';
@@ -436,6 +441,7 @@ export const QuotationMakerPage: React.FC = () => {
       return;
     }
 
+    const isIos = isIOSDevice();
     setPdfBusy(true);
     setPdfAction(mode);
     try {
@@ -444,12 +450,16 @@ export const QuotationMakerPage: React.FC = () => {
       replacePreviewPdf(result);
 
       const sizeKb = Math.max(1, Math.round(result.byteSize / 1024));
-      if (mode === 'preview') {
+      if (mode === 'preview' || isIos) {
         setShowPdfModal(true);
         setPdfSuccess(
-          isHi
-            ? `PDF प्रिव्यू तैयार है (${result.pageCount} पेज, ${sizeKb} KB)।`
-            : `PDF preview ready (${result.pageCount} ${result.pageCount === 1 ? 'page' : 'pages'}, ${sizeKb} KB).`,
+          isIos && mode !== 'preview'
+            ? isHi
+              ? `PDF तैयार है (${result.pageCount} पेज, ${sizeKb} KB)। iPhone/iPad पर सेव करने के लिए नीचे "Save / Share PDF" या "Open PDF" दबाएँ।`
+              : `PDF ready (${result.pageCount} ${result.pageCount === 1 ? 'page' : 'pages'}, ${sizeKb} KB). On iPhone/iPad, tap "Save / Share PDF" or "Open PDF" below.`
+            : isHi
+              ? `PDF प्रिव्यू तैयार है (${result.pageCount} पेज, ${sizeKb} KB)।`
+              : `PDF preview ready (${result.pageCount} ${result.pageCount === 1 ? 'page' : 'pages'}, ${sizeKb} KB).`,
         );
       } else {
         triggerPdfDownload(result.blobUrl, result.filename);
@@ -463,12 +473,29 @@ export const QuotationMakerPage: React.FC = () => {
       const detail = err instanceof Error ? err.message : 'Unexpected browser PDF export error.';
       setPdfError(
         isHi
-          ? `PDF बनाने में त्रुटि: ${detail} कृपया दोबारा प्रयास करें या "Print Quotation" का उपयोग करें।`
-          : `PDF generation failed: ${detail} Please retry or use "Print Quotation".`,
+          ? `PDF बनाने में त्रुटि: ${detail} कृपया दोबारा प्रयास करें या "Print PDF" विकल्प का उपयोग करें।`
+          : `PDF generation failed: ${detail} Please retry or use the "Print PDF" fallback.`,
       );
     } finally {
       setPdfBusy(false);
       setPdfAction(null);
+    }
+  };
+
+  const handleShareReadyPdf = async () => {
+    if (!previewPdf) return;
+    const outcome = await sharePdfFile(previewPdf.blob, previewPdf.filename, {
+      title: previewPdf.filename,
+      text: `${doc.companyName || 'M N CONSTRUCTION AND PAINT WORKS'} — ${doc.quoteNumber || 'Quotation'}`,
+    });
+    if (outcome === 'shared') {
+      setPdfSuccess(
+        isHi
+          ? `${previewPdf.filename} शेयर / सेव करने के लिए खोला गया।`
+          : `Opened share sheet for ${previewPdf.filename}.`,
+      );
+    } else if (outcome === 'unsupported') {
+      triggerPdfDownload(previewPdf.blobUrl, previewPdf.filename);
     }
   };
 
@@ -973,7 +1000,7 @@ export const QuotationMakerPage: React.FC = () => {
             className="inline-flex min-h-[38px] items-center gap-1.5 rounded-lg border border-[#D8D3C8] bg-white px-3.5 py-1.5 text-xs font-semibold text-[#202522] hover:bg-[#EDEAE2]"
           >
             <Printer className="h-3.5 w-3.5 text-[#0B3D2E]" />
-            {isHi ? 'Print Quotation' : 'Print Quotation'}
+            {isHi ? 'Print PDF' : 'Print PDF'}
           </button>
           <button
             type="button"
@@ -1031,7 +1058,7 @@ export const QuotationMakerPage: React.FC = () => {
             <AlertTriangle className="h-4 w-4 shrink-0 text-red-700" />
             <span>{pdfError}</span>
           </div>
-          <div className="flex items-center gap-2">
+          <div className="flex flex-wrap items-center gap-2">
             <button
               type="button"
               onClick={() => handleGeneratePdf(lastPdfAction)}
@@ -1041,8 +1068,17 @@ export const QuotationMakerPage: React.FC = () => {
             </button>
             <button
               type="button"
+              onClick={() => triggerBrowserPrint()}
+              className="inline-flex items-center gap-1 rounded-lg border border-[#0B3D2E] bg-white px-3 py-1 text-[11px] font-semibold text-[#0B3D2E] hover:bg-[#EDEAE2]"
+            >
+              <Printer className="h-3 w-3" />
+              {isHi ? 'Print PDF' : 'Print PDF'}
+            </button>
+            <button
+              type="button"
               onClick={() => setPdfError(null)}
               className="rounded-lg border border-red-300 px-2 py-1 text-[11px] font-semibold text-red-800"
+              aria-label="Dismiss error"
             >
               <X className="h-3.5 w-3.5" />
             </button>
@@ -1053,17 +1089,26 @@ export const QuotationMakerPage: React.FC = () => {
       {pdfSuccess && !pdfBusy && (
         <div className="print-hide mt-3 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-emerald-700/30 bg-emerald-50 px-4 py-2.5 text-xs font-semibold text-emerald-900">
           <span className="inline-flex items-center gap-1.5">
-            <Check className="h-4 w-4 text-emerald-700" />
+            <Check className="h-4 w-4 shrink-0 text-emerald-700" />
             {pdfSuccess}
           </span>
           {previewPdf && (
-            <button
-              type="button"
-              onClick={() => triggerPdfDownload(previewPdf.blobUrl, previewPdf.filename)}
-              className="underline hover:text-[#0B3D2E]"
-            >
-              {isHi ? 'दोबारा डाउनलोड करें' : 'Download again'}
-            </button>
+            <div className="flex flex-wrap items-center gap-3">
+              <button
+                type="button"
+                onClick={() => setShowPdfModal(true)}
+                className="underline hover:text-[#0B3D2E]"
+              >
+                {isHi ? 'PDF विकल्प खोलें' : 'Open / Share'}
+              </button>
+              <a
+                href={previewPdf.blobUrl}
+                download={previewPdf.filename}
+                className="underline hover:text-[#0B3D2E]"
+              >
+                {isHi ? 'दोबारा डाउनलोड करें' : 'Download again'}
+              </a>
+            </div>
           )}
         </div>
       )}
@@ -3023,7 +3068,7 @@ export const QuotationMakerPage: React.FC = () => {
         }}
       />
 
-      {/* In-App Real PDF Preview Modal */}
+      {/* In-App Real PDF Preview & iOS Safari Download Modal */}
       {showPdfModal && previewPdf && (
         <div
           className="print-hide fixed inset-0 z-50 flex items-center justify-center bg-black/65 p-3 sm:p-6"
@@ -3031,10 +3076,14 @@ export const QuotationMakerPage: React.FC = () => {
           aria-modal="true"
           aria-label="PDF Preview"
         >
-          <div className="flex h-[90vh] w-full max-w-5xl flex-col overflow-hidden rounded-2xl border border-[#E4E0D8] bg-white shadow-2xl">
+          <div
+            className={`flex w-full max-w-5xl flex-col overflow-hidden rounded-2xl border border-[#E4E0D8] bg-white shadow-2xl ${
+              isIOSDevice() ? 'max-h-[90vh]' : 'h-[90vh]'
+            }`}
+          >
             <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#E4E0D8] bg-[#FAF9F6] px-4 py-3">
-              <div>
-                <h2 className="font-display text-sm font-bold text-[#0B3D2E] sm:text-base">
+              <div className="min-w-0">
+                <h2 className="truncate font-display text-sm font-bold text-[#0B3D2E] sm:text-base">
                   {previewPdf.filename}
                 </h2>
                 <p className="text-[11px] text-[#707873]">
@@ -3043,13 +3092,32 @@ export const QuotationMakerPage: React.FC = () => {
                 </p>
               </div>
               <div className="flex flex-wrap items-center gap-2">
+                {canUseNativePdfShare() && (
+                  <button
+                    type="button"
+                    onClick={handleShareReadyPdf}
+                    className="inline-flex min-h-[36px] items-center gap-1.5 rounded-lg bg-[#C99A35] px-3.5 py-1.5 text-xs font-bold text-[#0B3D2E] hover:brightness-95"
+                  >
+                    <Share2 className="h-3.5 w-3.5" />
+                    {isHi ? 'Save / Share PDF' : 'Save / Share PDF'}
+                  </button>
+                )}
                 <a
                   href={previewPdf.blobUrl}
                   download={previewPdf.filename}
                   className="inline-flex min-h-[36px] items-center gap-1.5 rounded-lg bg-[#0B3D2E] px-3.5 py-1.5 text-xs font-semibold text-white hover:bg-[#072B20]"
                 >
                   <Download className="h-3.5 w-3.5 text-[#C99A35]" />
-                  {isHi ? 'PDF डाउनलोड करें' : 'Download PDF'}
+                  {isHi ? 'Download PDF' : 'Download PDF'}
+                </a>
+                <a
+                  href={previewPdf.blobUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex min-h-[36px] items-center gap-1.5 rounded-lg border border-[#0B3D2E] bg-white px-3 py-1.5 text-xs font-semibold text-[#0B3D2E] hover:bg-[#EDEAE2]"
+                >
+                  <ExternalLink className="h-3.5 w-3.5" />
+                  {isHi ? 'Open PDF' : 'Open PDF'}
                 </a>
                 <button
                   type="button"
@@ -3062,26 +3130,81 @@ export const QuotationMakerPage: React.FC = () => {
               </div>
             </div>
 
-            <div className="relative flex-1 bg-[#E5E2DB]">
-              <iframe
-                src={previewPdf.blobUrl}
-                title={previewPdf.filename}
-                className="h-full w-full border-0"
-              />
-            </div>
+            {isIOSDevice() ? (
+              <div className="space-y-4 overflow-y-auto p-6 text-center">
+                <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-[#0B3D2E]/10 text-[#0B3D2E]">
+                  <FileText className="h-7 w-7" />
+                </div>
+                <div className="space-y-1">
+                  <h3 className="font-display text-base font-bold text-[#0B3D2E]">
+                    {isHi ? 'आपका A4 PDF तैयार है' : 'Your A4 PDF is ready'}
+                  </h3>
+                  <p className="mx-auto max-w-md text-xs leading-relaxed text-[#5F5D57]">
+                    {isHi
+                      ? 'iPhone / iPad Safari में इनलाइन PDF स्क्रॉल ठीक से नहीं खुलता। PDF को Files ऐप में सेव करने या WhatsApp पर भेजने के लिए नीचे कोई एक बटन दबाएँ।'
+                      : 'iPhone/iPad Safari does not display multi-page inline PDFs inside frames. Use one of the buttons below to save to Files, share via WhatsApp, or view all pages.'}
+                  </p>
+                </div>
+                <div className="mx-auto flex max-w-sm flex-col gap-2.5">
+                  {canUseNativePdfShare() && (
+                    <button
+                      type="button"
+                      onClick={handleShareReadyPdf}
+                      className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-xl bg-[#0B3D2E] px-4 py-2.5 text-sm font-bold text-white"
+                    >
+                      <Share2 className="h-4 w-4 text-[#C99A35]" />
+                      {isHi ? 'Files में सेव / शेयर करें' : 'Save to Files / Share PDF'}
+                    </button>
+                  )}
+                  <a
+                    href={previewPdf.blobUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-xl border border-[#0B3D2E] bg-white px-4 py-2.5 text-sm font-bold text-[#0B3D2E]"
+                  >
+                    <ExternalLink className="h-4 w-4" />
+                    {isHi ? 'नई टैब में PDF खोलें' : 'Open PDF in Safari Viewer'}
+                  </a>
+                  <a
+                    href={previewPdf.blobUrl}
+                    download={previewPdf.filename}
+                    className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-xl border border-[#D8D3C8] bg-[#FAF9F6] px-4 py-2.5 text-sm font-semibold text-[#202522]"
+                  >
+                    <Download className="h-4 w-4" />
+                    {isHi ? 'सीधे डाउनलोड करें' : 'Direct Download PDF'}
+                  </a>
+                  <button
+                    type="button"
+                    onClick={() => triggerBrowserPrint()}
+                    className="inline-flex min-h-[42px] w-full items-center justify-center gap-2 rounded-xl border border-[#D8D3C8] bg-white px-4 py-2 text-xs font-semibold text-[#5F5D57]"
+                  >
+                    <Printer className="h-4 w-4" />
+                    {isHi ? 'Print PDF (विकल्प)' : 'Print PDF (Fallback)'}
+                  </button>
+                </div>
+              </div>
+            ) : (
+              <div className="relative flex-1 bg-[#E5E2DB]">
+                <iframe
+                  src={previewPdf.blobUrl}
+                  title={previewPdf.filename}
+                  className="h-full w-full border-0"
+                />
+              </div>
+            )}
 
             <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[#E4E0D8] bg-[#FAF9F6] px-4 py-2 text-[11px] text-[#5F5D57]">
               <span>
                 {isHi
-                  ? 'मोबाइल ब्राउज़र में इनलाइन प्रिव्यू न दिखे तो सीधे ऊपर दिए "PDF डाउनलोड करें" लिंक का उपयोग करें।'
-                  : 'If your mobile browser does not display inline PDFs above, tap "Download PDF" to open it directly.'}
+                  ? 'यदि डाउनलोड न शुरू हो तो "Open PDF" दबाएँ या "Print PDF" चुनकर Save as PDF करें।'
+                  : 'If download does not start automatically, click "Open PDF" or use "Print PDF" -> Save as PDF.'}
               </span>
               <button
                 type="button"
                 onClick={() => triggerBrowserPrint()}
                 className="font-semibold text-[#0B3D2E] hover:underline"
               >
-                {isHi ? 'प्रिंट करें' : 'Print'}
+                {isHi ? 'Print PDF' : 'Print PDF'}
               </button>
             </div>
           </div>

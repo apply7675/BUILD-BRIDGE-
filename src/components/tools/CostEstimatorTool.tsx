@@ -8,6 +8,7 @@ import {
   Columns2,
   Copy,
   Download,
+  ExternalLink,
   FileDown,
   FileSpreadsheet,
   HelpCircle,
@@ -22,6 +23,7 @@ import {
   Sparkles,
   Trash2,
   Upload,
+  X,
 } from 'lucide-react';
 import {
   Bar,
@@ -62,7 +64,17 @@ import {
   type ProjectWorkEntry,
   type SavedCustomRate,
 } from '../../utils/costEstimatorEngine';
-import { generateCostEstimatePdf } from '../../utils/costEstimatorPdf';
+import {
+  generateCostEstimatePdf,
+  type GeneratedEstimatePdf,
+} from '../../utils/costEstimatorPdf';
+import {
+  canUseNativePdfShare,
+  isIOSDevice,
+  scheduleBlobUrlRevoke,
+  sharePdfFile,
+  triggerSafePdfDownload,
+} from '../../utils/pdfUtils';
 import {
   downloadCsv,
   downloadJson,
@@ -158,6 +170,8 @@ export const CostEstimatorTool: React.FC = () => {
   const [compareMode, setCompareMode] = useState(false);
   const [openFaqId, setOpenFaqId] = useState<string | null>(ESTIMATOR_FAQS[0].id);
   const [pdfBusy, setPdfBusy] = useState(false);
+  const [readyPdf, setReadyPdf] = useState<GeneratedEstimatePdf | null>(null);
+  const [pdfError, setPdfError] = useState<string | null>(null);
   const [statusMsg, setStatusMsg] = useState('');
 
   const [estimates, setEstimates] = useState<ProjectEstimate[]>(() => {
@@ -423,30 +437,41 @@ export const CostEstimatorTool: React.FC = () => {
     notify(isHi ? 'उदाहरण एस्टीमेट रीसेट हो गए।' : 'Reset to clean sample estimates.');
   };
 
+  const updateReadyPdf = (next: GeneratedEstimatePdf | null) => {
+    setReadyPdf((prev) => {
+      if (prev && prev.blobUrl !== next?.blobUrl) {
+        scheduleBlobUrlRevoke(prev.blobUrl, 60_000);
+      }
+      return next;
+    });
+  };
+
   const handleDownloadPdf = async () => {
     setPdfBusy(true);
+    setPdfError(null);
+    const isIos = isIOSDevice();
     try {
       const pdf = await generateCostEstimatePdf(activeEst, totals, lang);
-      const a = document.createElement('a');
-      a.href = pdf.blobUrl;
-      a.download = pdf.filename;
-      a.style.display = 'none';
-      document.body.appendChild(a);
-      a.click();
-      window.setTimeout(() => {
-        a.remove();
-        URL.revokeObjectURL(pdf.blobUrl);
-      }, 800);
+      updateReadyPdf(pdf);
+      const sizeKb = Math.max(1, Math.round(pdf.byteSize / 1024));
+      if (!isIos) {
+        triggerSafePdfDownload(pdf.blobUrl, pdf.filename);
+      }
       notify(
-        isHi
-          ? `${pdf.filename} डाउनलोड हुआ (${pdf.pageCount} पेज)।`
-          : `Downloaded ${pdf.filename} (${pdf.pageCount} page${pdf.pageCount > 1 ? 's' : ''}).`,
+        isIos
+          ? isHi
+            ? `${pdf.filename} तैयार है (${pdf.pageCount} पेज, ${sizeKb} KB)। नीचे "Save / Share PDF" या "Open PDF" दबाएँ।`
+            : `${pdf.filename} ready (${pdf.pageCount} page${pdf.pageCount > 1 ? 's' : ''}, ${sizeKb} KB). Tap "Save / Share PDF" or "Open PDF" below.`
+          : isHi
+            ? `${pdf.filename} डाउनलोड हुआ (${pdf.pageCount} पेज, ${sizeKb} KB)।`
+            : `Downloaded ${pdf.filename} (${pdf.pageCount} page${pdf.pageCount > 1 ? 's' : ''}, ${sizeKb} KB).`,
       );
     } catch (err) {
-      notify(
+      const detail = err instanceof Error ? err.message : 'Unexpected PDF error.';
+      setPdfError(
         isHi
-          ? `PDF बनाने में समस्या: ${err instanceof Error ? err.message : 'कृपया Print बटन उपयोग करें।'}`
-          : `PDF error: ${err instanceof Error ? err.message : 'Please use Print instead.'}`,
+          ? `PDF बनाने में समस्या: ${detail} कृपया पुनः प्रयास करें या "Print PDF" उपयोग करें।`
+          : `PDF error: ${detail} Please retry or use "Print PDF".`,
       );
     } finally {
       setPdfBusy(false);
@@ -455,31 +480,31 @@ export const CostEstimatorTool: React.FC = () => {
 
   const handleSharePdf = async () => {
     setPdfBusy(true);
+    setPdfError(null);
     try {
-      const pdf = await generateCostEstimatePdf(activeEst, totals, lang);
-      const file = new File([pdf.blob], pdf.filename, { type: 'application/pdf' });
+      const pdf = readyPdf ?? (await generateCostEstimatePdf(activeEst, totals, lang));
+      if (!readyPdf) updateReadyPdf(pdf);
       const msg = formatEstimateShareText(activeEst, totals, lang, formatINR);
-      if (
-        typeof navigator !== 'undefined' &&
-        'canShare' in navigator &&
-        navigator.canShare({ files: [file] })
-      ) {
-        await navigator.share({ files: [file], title: pdf.filename, text: msg });
+      const outcome = await sharePdfFile(pdf.blob, pdf.filename, {
+        title: pdf.filename,
+        text: msg,
+      });
+      if (outcome === 'shared') {
         notify(isHi ? 'PDF शेयर विंडो खोली गई।' : 'Share sheet opened with PDF.');
         return;
       }
-      const a = document.createElement('a');
-      a.href = pdf.blobUrl;
-      a.download = pdf.filename;
-      a.click();
-      window.setTimeout(() => URL.revokeObjectURL(pdf.blobUrl), 800);
+      if (outcome === 'cancelled') {
+        return;
+      }
+      triggerSafePdfDownload(pdf.blobUrl, pdf.filename);
       notify(
         isHi
           ? 'इस ब्राउज़र में सीधी PDF शेयरिंग उपलब्ध नहीं है। PDF डाउनलोड हो गया है—कृपया इसे WhatsApp में मैनुअल अटैच करें।'
           : 'Direct PDF sharing is unsupported in this browser. The PDF has been downloaded—please attach it manually on WhatsApp.',
       );
-    } catch {
-      notify(isHi ? 'शेयर रद्द किया गया।' : 'Share cancelled or unavailable.');
+    } catch (err) {
+      const detail = err instanceof Error ? err.message : 'Share unavailable.';
+      setPdfError(isHi ? `PDF शेयर त्रुटि: ${detail}` : `PDF share error: ${detail}`);
     } finally {
       setPdfBusy(false);
     }
@@ -1202,7 +1227,7 @@ export const CostEstimatorTool: React.FC = () => {
             className="inline-flex min-h-[42px] items-center gap-1.5 rounded-xl border border-[#D8D3C8] bg-white px-3.5 py-2 text-xs font-semibold text-[#202522] hover:bg-[#EDEAE2]"
           >
             <Printer className="h-3.5 w-3.5" />
-            {isHi ? 'प्रिंट' : 'Print'}
+            {isHi ? 'Print PDF' : 'Print PDF'}
           </button>
           <button
             type="button"
@@ -1213,6 +1238,81 @@ export const CostEstimatorTool: React.FC = () => {
             {isHi ? 'सेव करें' : 'Save Estimate'}
           </button>
         </div>
+
+        {pdfError && (
+          <div className="print-hide mt-3 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-red-300 bg-red-50 px-3.5 py-2.5 text-xs text-red-900">
+            <div className="flex items-center gap-2 font-medium">
+              <AlertTriangle className="h-4 w-4 shrink-0 text-red-700" />
+              <span>{pdfError}</span>
+            </div>
+            <div className="flex items-center gap-2">
+              <button
+                type="button"
+                onClick={handleDownloadPdf}
+                className="rounded-lg bg-red-700 px-3 py-1 text-[11px] font-semibold text-white hover:bg-red-800"
+              >
+                {isHi ? 'पुनः प्रयास करें' : 'Retry'}
+              </button>
+              <button
+                type="button"
+                onClick={triggerBrowserPrint}
+                className="inline-flex items-center gap-1 rounded-lg border border-[#0B3D2E] bg-white px-3 py-1 text-[11px] font-semibold text-[#0B3D2E]"
+              >
+                <Printer className="h-3 w-3" />
+                {isHi ? 'Print PDF' : 'Print PDF'}
+              </button>
+              <button
+                type="button"
+                onClick={() => setPdfError(null)}
+                className="rounded-lg border border-red-300 px-2 py-1 text-[11px] text-red-800"
+                aria-label="Dismiss error"
+              >
+                <X className="h-3.5 w-3.5" />
+              </button>
+            </div>
+          </div>
+        )}
+
+        {readyPdf && (
+          <div className="print-hide mt-3 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-emerald-700/30 bg-emerald-50 px-3.5 py-2.5 text-xs text-emerald-950">
+            <div className="min-w-0">
+              <span className="font-bold">{readyPdf.filename}</span>{' '}
+              <span className="text-emerald-800">
+                ({readyPdf.pageCount} {readyPdf.pageCount === 1 ? 'page' : 'pages'} ·{' '}
+                {Math.max(1, Math.round(readyPdf.byteSize / 1024))} KB)
+              </span>
+            </div>
+            <div className="flex flex-wrap items-center gap-2">
+              {canUseNativePdfShare() && (
+                <button
+                  type="button"
+                  onClick={handleSharePdf}
+                  className="inline-flex items-center gap-1 rounded-lg bg-[#0B3D2E] px-3 py-1.5 text-[11px] font-bold text-white"
+                >
+                  <Share2 className="h-3 w-3 text-[#C99A35]" />
+                  {isHi ? 'Save / Share PDF' : 'Save / Share PDF'}
+                </button>
+              )}
+              <a
+                href={readyPdf.blobUrl}
+                download={readyPdf.filename}
+                className="inline-flex items-center gap-1 rounded-lg border border-[#0B3D2E] bg-white px-3 py-1.5 text-[11px] font-bold text-[#0B3D2E]"
+              >
+                <Download className="h-3 w-3" />
+                {isHi ? 'Download' : 'Download'}
+              </a>
+              <a
+                href={readyPdf.blobUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1 rounded-lg border border-[#0B3D2E] bg-white px-3 py-1.5 text-[11px] font-bold text-[#0B3D2E]"
+              >
+                <ExternalLink className="h-3 w-3" />
+                {isHi ? 'Open PDF' : 'Open PDF'}
+              </a>
+            </div>
+          </div>
+        )}
 
         {/* Toggle Full Cost Breakdown (Hidden by default in Simple Mode!) */}
         <div className="border-t border-[#EDEAE2] pt-3">

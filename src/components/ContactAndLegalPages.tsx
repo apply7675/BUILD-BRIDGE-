@@ -9,21 +9,23 @@ import {
   MessageCircle,
   Phone,
 } from 'lucide-react';
-import { BUSINESS_NAME, SITE_CONTACT } from '../config/siteConfig';
+import { BUSINESS_NAME, SITE_CONTACT, formatPhoneDisplay } from '../config/siteConfig';
 import { useApp } from '../context/AppContext';
 import {
   buildContactMailtoUrl,
   buildContactWhatsAppUrl,
 } from '../lib/contactLinks';
+import { CallActionLink } from './CallActionLink';
 
 export const ContactPage: React.FC = () => {
   const { lang, t, siteSettings } = useApp();
   const activeEmail = siteSettings?.owner_email?.trim() || SITE_CONTACT.ownerEmail;
   const activeWhatsappDigits =
     siteSettings?.whatsapp_digits?.trim() || SITE_CONTACT.whatsappDigits;
-  const activePhoneDisplay =
-    siteSettings?.business_phone?.trim() || SITE_CONTACT.whatsappDisplay;
-  const phoneHref = SITE_CONTACT.getTelHref(siteSettings?.business_phone);
+  const activePhoneDisplay = formatPhoneDisplay(
+    siteSettings?.business_phone,
+    siteSettings?.whatsapp_digits,
+  );
   const activeInstagram =
     siteSettings?.instagram_url?.trim() || SITE_CONTACT.instagramUrl;
   const activeFacebook =
@@ -152,13 +154,15 @@ export const ContactPage: React.FC = () => {
               {activePhoneDisplay}
             </p>
           </div>
-          <a
-            href={phoneHref}
+          <CallActionLink
+            phone={siteSettings?.business_phone}
+            fallbackPhone={siteSettings?.whatsapp_digits}
+            label={lang === 'hi' ? 'सीधी कॉल करें' : 'Call Now'}
             className="mt-4 inline-flex min-h-[42px] items-center justify-center gap-2 rounded-lg bg-[#102A43] px-4 py-2 text-xs font-semibold text-[#F8F7F2] hover:bg-[#0B2034]"
           >
             <Phone className="h-4 w-4 text-[#C99A35]" aria-hidden="true" />
             {lang === 'hi' ? 'कॉल करें' : 'Call Now'}
-          </a>
+          </CallActionLink>
         </div>
 
         <div className="flex flex-col justify-between rounded-2xl border border-[#E4E0D8] bg-white p-5">

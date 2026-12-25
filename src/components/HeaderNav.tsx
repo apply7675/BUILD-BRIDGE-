@@ -5,6 +5,7 @@ import { useApp } from '../context/AppContext';
 import { TOOLS_TRANSLATIONS } from '../i18n/toolsTranslations';
 import type { AppRoute } from '../types';
 import { BrandLogo } from './BrandLogo';
+import { CallActionLink } from './CallActionLink';
 import { PWAInstallButton } from './PWAInstallButton';
 
 export const HeaderNav: React.FC = () => {
@@ -22,7 +23,6 @@ export const HeaderNav: React.FC = () => {
   } = useApp();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
-  const phoneHref = SITE_CONTACT.getTelHref(siteSettings?.business_phone);
   const waHref = SITE_CONTACT.getWhatsAppSimpleHref(lang, siteSettings?.whatsapp_digits);
   const instagramHref = siteSettings?.instagram_url?.trim() || SITE_CONTACT.instagramUrl;
   const facebookHref = siteSettings?.facebook_url?.trim() || SITE_CONTACT.facebookUrl;
@@ -203,13 +203,15 @@ export const HeaderNav: React.FC = () => {
         >
           {/* Quick Call & WhatsApp Bar */}
           <div className="mb-3 grid grid-cols-2 gap-2">
-            <a
-              href={phoneHref}
+            <CallActionLink
+              phone={siteSettings?.business_phone}
+              fallbackPhone={siteSettings?.whatsapp_digits}
+              label={lang === 'hi' ? 'कॉल करें' : 'Call Now'}
               className="inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-xl border border-[#102A43]/25 bg-white px-3 py-2 text-xs font-semibold text-[#102A43]"
             >
               <Phone className="h-4 w-4 text-[#0B3D2E]" aria-hidden="true" />
               <span>{lang === 'hi' ? 'कॉल करें' : 'Call Now'}</span>
-            </a>
+            </CallActionLink>
             <a
               href={waHref}
               target="_blank"

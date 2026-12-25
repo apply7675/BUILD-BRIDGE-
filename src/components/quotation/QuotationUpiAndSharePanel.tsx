@@ -17,6 +17,7 @@ import {
 } from 'lucide-react';
 import type { QuotationDocument } from '../../types/quotation';
 import type { GeneratedPdfResult } from '../../utils/quotationPdfGenerator';
+import { sharePdfFile, triggerSafePdfDownload } from '../../utils/pdfUtils';
 import { formatINR } from '../../utils/toolExportHelpers';
 import {
   clearSavedUpiDefaults,
@@ -195,29 +196,18 @@ export const QuotationUpiAndSharePanel: React.FC<QuotationUpiAndSharePanelProps>
   const handleNativeSharePdf = async () => {
     const result = previewPdf || (await onGeneratePdfIfNeeded());
     if (!result) return;
-    const pdfFile = new File([result.blob], result.filename, { type: 'application/pdf' });
-    if (
-      typeof navigator !== 'undefined' &&
-      'canShare' in navigator &&
-      navigator.canShare({ files: [pdfFile] })
-    ) {
-      try {
-        await navigator.share({
-          files: [pdfFile],
-          title: result.filename,
-          text: waMessage,
-        });
-        onNotify(isHi ? 'PDF शेयर विंडो खोली गई।' : 'Share sheet opened with PDF attached.');
-        return;
-      } catch {
-        // User cancelled or share failed — fall through to manual notice
-      }
+    const outcome = await sharePdfFile(result.blob, result.filename, {
+      title: result.filename,
+      text: waMessage,
+    });
+    if (outcome === 'shared') {
+      onNotify(isHi ? 'PDF शेयर विंडो खोली गई।' : 'Share sheet opened with PDF attached.');
+      return;
     }
-    // Honest manual fallback
-    const a = document.createElement('a');
-    a.href = result.blobUrl;
-    a.download = result.filename;
-    a.click();
+    if (outcome === 'cancelled') {
+      return;
+    }
+    triggerSafePdfDownload(result.blobUrl, result.filename);
     onNotify(
       isHi
         ? 'इस ब्राउज़र में सीधी PDF शेयरिंग उपलब्ध नहीं है। PDF डाउनलोड कर दिया गया है—अब इसे WhatsApp पर मैनुअल अटैच करें।'

@@ -44,7 +44,9 @@ export const CostEstimatePdfSheet: React.FC<CostEstimatePdfSheetProps> = ({
         width: '794px',
         backgroundColor: '#FFFFFF',
         color: '#1C1B18',
-        fontFamily: '"DM Sans", "Noto Sans Devanagari", system-ui, sans-serif',
+        fontFamily: isHi
+          ? '"Noto Sans Devanagari", "DM Sans", -apple-system, sans-serif'
+          : '"DM Sans", "Noto Sans Devanagari", -apple-system, sans-serif',
         padding: '32px',
         boxSizing: 'border-box',
       }}
@@ -64,7 +66,7 @@ export const CostEstimatePdfSheet: React.FC<CostEstimatePdfSheetProps> = ({
           <img
             src="/brand/logo.svg"
             alt="M N CONSTRUCTION AND PAINT WORKS"
-            style={{ height: '42px', width: 'auto', objectFit: 'contain' }}
+            style={{ height: '40px', width: '225px', objectFit: 'contain' }}
           />
           <div>
             <div style={{ fontSize: '18px', fontWeight: 800, color: '#0B3D2E' }}>

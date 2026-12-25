@@ -51,6 +51,41 @@ export const SOCIAL_LINKS = {
   )}`,
 } as const;
 
+export function normalizePhoneE164(raw?: string, fallback?: string): string {
+  const candidates = [raw, fallback, BUSINESS_PHONE_NUMBER];
+  for (const cand of candidates) {
+    if (!cand) continue;
+    const digitsOnly = cand.replace(/[^\d]/g, '');
+    if (!digitsOnly) continue;
+    // Standard 10-digit Indian mobile number
+    if (digitsOnly.length === 10 && /^[6-9]/.test(digitsOnly)) {
+      return `+91${digitsOnly}`;
+    }
+    // 11-digit Indian number with leading 0
+    if (digitsOnly.length === 11 && digitsOnly.startsWith('0') && /^[6-9]/.test(digitsOnly[1])) {
+      return `+91${digitsOnly.slice(1)}`;
+    }
+    // 12-digit Indian number starting with 91
+    if (digitsOnly.length === 12 && digitsOnly.startsWith('91')) {
+      return `+${digitsOnly}`;
+    }
+    // Valid international phone length (7–15 digits)
+    if (digitsOnly.length >= 7 && digitsOnly.length <= 15) {
+      return cand.trim().startsWith('+') ? `+${digitsOnly}` : `+${digitsOnly}`;
+    }
+  }
+  return BUSINESS_PHONE_NUMBER;
+}
+
+export function formatPhoneDisplay(raw?: string, fallback?: string): string {
+  const e164 = normalizePhoneE164(raw, fallback);
+  const digits = e164.replace(/[^\d]/g, '');
+  if (digits.length === 12 && digits.startsWith('91')) {
+    return `+91 ${digits.slice(2, 7)} ${digits.slice(7)}`;
+  }
+  return e164;
+}
+
 export const SITE_CONTACT = {
   brandName: BUSINESS_NAME,
   brandShortName: BUSINESS_SHORT_NAME,
@@ -79,9 +114,8 @@ export const SITE_CONTACT = {
     const digits = (customDigits || this.whatsappDigits).replace(/[^\d]/g, '');
     return `https://wa.me/${digits}?text=${encodeURIComponent(message)}`;
   },
-  getTelHref(customPhone?: string): string {
-    const cleaned = (customPhone || BUSINESS_PHONE_NUMBER).replace(/[^\d+]/g, '');
-    return `tel:${cleaned || BUSINESS_PHONE_NUMBER}`;
+  getTelHref(customPhone?: string, fallbackWhatsappDigits?: string): string {
+    return `tel:${normalizePhoneE164(customPhone, fallbackWhatsappDigits)}`;
   },
   getMailtoSimpleHref(lang: 'hi' | 'en', customEmail?: string): string {
     const email = customEmail || this.ownerEmail;
